@@ -1,0 +1,158 @@
+{
+  "_ABOUT": "codemonkey.games studio bag. Top-level keys are variables; ${KEY} anywhere expands to a top-level KEY; an empty string means 'derive it' (||=). Resolve and check with studio.mjs / studio-print.mjs.",
+  "_UPDATED": "2026-12-11",
+
+  "GAME_STUDIO": "CODEMONKEY.GAMES",
+  "GAME_STUDIO_SLUG": "",
+  "STUDIO_DOMAIN": "codemonkey.games",
+  "STUDIO_URL": "https://${STUDIO_DOMAIN}",
+  "STUDIO_OWNER": "Daniel Johnson",
+  "STUDIO_LOCATION": "Chandler, AZ",
+  "GITHUB_ORG": "CreateConquerInvent-ai",
+  "GITHUB_USER": "easierbycode",
+  "PAGES_DOMAIN": "easierbycode.com",
+  "NPM_PACKAGES": ["5velte-ph4ser"],
+  "PHASER_VERSION": "4.1.0",
+  "DENO_VERSION": "2.9.8",
+
+  "SHMUP_MAKER_NAME": "SHMUPX",
+  "SHMUP_MAKER_ID": "shmupX",
+  "SHMUP_MAKER_SLUG": "",
+  "SHMUP_MAKER_GITHUB_OWNER": "shmupX",
+  "SHMUP_MAKER_REPO": "${SHMUP_MAKER_GITHUB_OWNER}/${SHMUP_MAKER_ID}.github.io",
+  "SHMUP_MAKER_DEFAULT_BRANCH": "main",
+  "SHMUP_MAKER_URL": "${STUDIO_URL}",
+  "SHMUP_MAKER_HOST": "deno-deploy",
+  "SHMUP_MAKER_FRAMEWORK": "fresh",
+  "SHMUP_MAKER_STATIC_DIR": "static",
+  "SHMUP_MAKER_EDITOR_URL": "${SHMUP_MAKER_URL}/editor/",
+  "SHMUP_MAKER_INSTRUCTIONS_URL": "${SHMUP_MAKER_URL}/instructions.md",
+  "SHMUP_MAKER_PATH_MAC": "/Volumes/SANDISK USB/CODE/${SHMUP_MAKER_ID}.github.io",
+  "SHMUP_MAKER_PATH_WIN": "C:\\CODE\\${SHMUP_MAKER_ID}.github.io",
+  "SHMUP_MAKER_DESKTOP_BUILD": "build/desktop/${SHMUP_MAKER_ID}-mac-aarch64",
+  "SHMUP_MAKER_BUILDER_PARAM": "builder",
+  "BUILDER_CODE": "",
+  "SHMUP_MAKER_BUILDER_URL": "${SHMUP_MAKER_URL}/?${SHMUP_MAKER_BUILDER_PARAM}=${BUILDER_CODE}",
+
+  "SHMUP_MAKER_FACTS": {
+    "HOSTING": {
+      "STATIC_FILES": "${SHMUP_MAKER_STATIC_DIR}/<file> is served at ${SHMUP_MAKER_URL}/<file>",
+      "MARKDOWN": "served as raw text (no Markdown rendering on the site)",
+      "HOST_SUNSET": "Deno Deploy is due to shut down in 2027 (README-Technical.md)"
+    },
+    "ONLINE_SERVICES": {
+      "LEVEL_CATALOG": "open-write Firebase Realtime Database",
+      "NETPLAY": "SpacetimeDB"
+    },
+    "PLAYER_CONTROLS": {
+      "MOVE": ["arrow keys", "WASD", "drag with mouse or finger"],
+      "FIRE": "automatic",
+      "BOMB": "Space",
+      "CHARGE": "Shift / shoulder button"
+    },
+    "EDITOR": {
+      "URL": "${SHMUP_MAKER_EDITOR_URL}",
+      "MAIN_BUTTONS": ["NEW GAME", "SAVE GAME", "SAVED GAMES", "PLAY GAME", "PLAY IN PHASER", "CHARACTER LIBRARY", "PUBLISH TO LIBRARY", "PUBLISH TO ESHOP", "EXPORT TO APK"],
+      "MAKE_A_BOSS": ["CHARACTER LIBRARY", "DESCRIBE IT (type an idea, up to 3 pictures)", "PUBLISH"],
+      "DESCRIBE_IT": "AI character assistant on the site's own API key; proposes only, never writes until PUBLISH; published characters land in the shared, open character library",
+      "DECISION": "Spend the project's API credits on the in-editor DESCRIBE IT assistant rather than opening the character MCP to the public"
+    },
+    "LEADERBOARDS": {
+      "WORLD_BEST": "best score ever, per game",
+      "TODAYS_BEST": "one board per UTC day, per game",
+      "DAILY_CHAMPION": "push notification to each game's TODAY'S BEST holder at 00:07 and 04:07 UTC; needs the DAILY_CHAMPION_KEYS repo secret"
+    },
+    "EXPORT_TARGETS": ["web", "ps2", "super-famicom", "saturn", "ps1-kids", "ps1-dezaemon-plus", "64dd"],
+    "APP_BUILDS": {
+      "ANDROID": "APK (needs the Android SDK)",
+      "DESKTOP": ["mac-aarch64", "windows", "linux-appimage"],
+      "PS2": "disc image (pure Deno)",
+      "IOS": "ios-publish workflow archives on a Mac runner and uploads to TestFlight"
+    },
+    "PUBLISH_WORKFLOWS": ["daily-champion", "eshop", "ios-publish", "itch-publish", "preview-verify", "release-desktop", "release-key", "steam-publish"],
+    "ESHOP": "games join by pull request against data/eshop.json",
+    "STEAM_RULES": "no third-party ROMs in a depot (the arcade eShop rows, staged Dezaemon carts); see README-Steam.md",
+    "LEGION_GO": "the handheld's touchscreen becomes the controller with the Linux .AppImage launcher in Desktop Mode, a monitor connected and no gamepad",
+    "DEMOS": {
+      "DALTONIUS": {
+        "URL": "${SHMUP_MAKER_URL}/daltonius",
+        "KEYS": { "D": "death scene", "Enter": "restart demo", "M": "sound", "Left/Right": "move camera" }
+      }
+    },
+    "DOCS": {
+      "README.md": "player guide (Legion Go, Daltonius)",
+      "README-Technical.md": "building, exporting, internals",
+      "README-Parity.md": "how each target plays a Dezaemon 2 cart",
+      "README-Weapons.md": "weapon systems per target",
+      "README-Steam.md": "Steam store readiness",
+      "static/instructions.md": "kids' page (about age 6) with a grown-ups section; written 2026-12-11, not yet committed"
+    }
+  },
+
+  "SUBDOMAINS": {
+    "95": "evil-invaders-95",
+    "sfex2": "mame:sfex2"
+  },
+
+  "GAMES": {
+    "psyops-ai": {
+      "TITLE": "PsyOps.ai",
+      "AKA": ["Evil Invaders", "2028.ai", "Clever A.I."],
+      "REPO": "${GITHUB_USER}/2019-es7",
+      "SHMUP_CLOUD_ID": "foo",
+      "ENGINE": "phaser@4",
+      "BACKEND": "firebase-rtdb",
+      "TARGETS": ["android", "ios"],
+      "IOS_BUNDLE_ID": "com.easierbycode.game2028"
+    },
+    "evil-invaders-95": {
+      "TITLE": "EVIL INVADERS '95",
+      "SUBDOMAIN": "95",
+      "URL": "https://95.${STUDIO_DOMAIN}",
+      "SHMUP_CLOUD_ID": "95-demo",
+      "MADE_WITH": "${SHMUP_MAKER_NAME}",
+      "BOSSES": ["RedDevil", "CoolInvader", "RainbowInvader"],
+      "STAGE_RULE": "every stage ends with a boss; the three take turns"
+    },
+    "daily-kombat": {
+      "TITLE": "Daily Kombat",
+      "PLATFORM": "devvit",
+      "ENGINE": "phaser@${PHASER_VERSION}",
+      "PITCH": "Daily finisher competition: submit your best fatality/animality/??? for the day's random pick from spriters-resource.com, upvote favorites, create and share your own Supreme Demonstration, or just enjoy daily pixel inspiration.",
+      "GITHUB_OWNER": "${GITHUB_ORG}",
+      "REPO": "",
+      "REPO_NAME_CANDIDATE": "scarlet_konami_pad",
+      "DEVVIT_APP_NAME": "",
+      "DEVVIT_APP_NAME_CANDIDATE": "scarlet-konami-pad",
+      "REVIEW_RISKS": [
+        "'Konami' is a third-party trademark and would be public in the app account name",
+        "'Kombat'/fatality branding and spriters-resource sprites are third-party IP"
+      ]
+    },
+    "thrembo-garden": {
+      "TITLE_SLUG": "THREMBO-GARDEN",
+      "TAG_LINE": "[{toastr::webKit}]",
+      "&TITLE": "AI_MADE_BY_NUANCE_LABS",
+      "NAMES": ["BULGRTHREMBO", "EMMA", "&OCTO16x16"],
+      "ENEMIES": ["BZZZ", "BZZZ", ""],
+      "RENAMED": {
+        "BULLETGARDEN": "THREMBO-GARDEN",
+        "BULGARDONG": "BULGRTHREMBO"
+      }
+    }
+  },
+
+  "DEVVIT_RULES": {
+    "APP_NAME_PATTERN": "^[a-z][a-z0-9-]{2,19}$",
+    "APP_NAME_IS": "the app account name and the community URL slug (devvit.json 'name')",
+    "IP": "no Reddit or third-party trademarks/IP without written permission; original name and branding"
+  },
+
+  "_TODO": [
+    "Fill GAMES.daily-kombat.REPO and DEVVIT_APP_NAME (must match DEVVIT_RULES.APP_NAME_PATTERN)",
+    "Confirm GAMES.thrembo-garden.RENAMED.BULGARDONG -> BULGRTHREMBO (read from 'BULGARDONG -' next to the BULLETGARDEN rename)",
+    "What does the leading & mean on &TITLE and &OCTO16x16? Kept as typed",
+    "GAMES.thrembo-garden.ENEMIES has an open third slot",
+    "Commit static/instructions.md to ${SHMUP_MAKER_REPO}"
+  ]
+}
