@@ -1,3 +1,38 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>TikTok sign-in</title>
+<body style="font:16px/1.5 system-ui,sans-serif;max-width:32rem;margin:3rem auto;padding:0 1rem;word-break:break-all">
 <script>
-  document.body.textContent = new URLSearchParams(location.search).get('code') || 'no code';
+  // TikTok's OAuth redirect lands here. A sign-in started by the Digi Daniel
+  // posting server (shmupX posting/) carries a state of dd-<hop>-<random>,
+  // and the code goes on to that server, which swaps it for tokens:
+  //   dd-c-…        the hosted server at CLOUD below
+  //   dd-l<port>-…  a server on this computer, http://127.0.0.1:<port>
+  // Any other state just shows the code, as this page always did.
+  (() => {
+    // The deployed Worker's address, e.g. https://digi-posting.<you>.workers.dev
+    const CLOUD = "";
+    const q = new URLSearchParams(location.search);
+    const state = q.get("state") || "";
+    const m = /^dd-(c|l(\d{4,5}))-[A-Za-z0-9_-]{16,}$/.exec(state);
+    let base = "";
+    if (m && m[1] === "c") base = CLOUD;
+    else if (m && m[2] && +m[2] >= 1024 && +m[2] <= 65535) {
+      base = "http://127.0.0.1:" + m[2];
+    }
+    if (base) {
+      location.replace(base + "/tiktok/callback" + location.search);
+      return;
+    }
+    const code = q.get("code");
+    const p = (t) => document.body.appendChild(document.createElement("p")).textContent = t;
+    if (!code) return p(q.get("error_description") || q.get("error") || "no code");
+    p(code);
+    if (m) {
+      p("Finish the sign-in with:");
+      p("deno task posting finish '" + code + "' '" + state + "'");
+    }
+  })();
 </script>
