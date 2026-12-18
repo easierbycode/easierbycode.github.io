@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>A permission request to Team Sleep · unofficial C2 visualizer</title>
+<meta name="description" content="Daniel (codemonkey.games) made an unofficial arcade-style visualizer for “C2 (A Season In Between)”. Nothing is posted publicly. He’s asking Team Sleep first.">
+<link rel="canonical" href="https://easierbycode.com/teamsleep/">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0b0716">
+
+<meta property="og:site_name" content="easierbycode.com">
+<meta property="og:type" content="video.other">
+<meta property="og:url" content="https://easierbycode.com/teamsleep/">
+<meta property="og:title" content="A permission request to Team Sleep">
+<meta property="og:description" content="An unofficial, fan-made arcade visualizer for “C2 (A Season In Between)”. The fighters punch on the snares. Nothing is posted anywhere yet. Watch it and say yes, yes with credit, or no.">
+<meta property="og:image" content="https://easierbycode.com/teamsleep/card.jpg">
+<meta property="og:image:secure_url" content="https://easierbycode.com/teamsleep/card.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Two pixel-art fighters on a night rooftop, one landing a punch, with the words: Unofficial, fan-made. A permission request to Team Sleep.">
+<meta property="og:video" content="https://easierbycode.com/mv/c2-music-video.mp4">
+<meta property="og:video:secure_url" content="https://easierbycode.com/mv/c2-music-video.mp4">
+<meta property="og:video:type" content="video/mp4">
+<meta property="og:video:width" content="1920">
+<meta property="og:video:height" content="1080">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="A permission request to Team Sleep">
+<meta name="twitter:description" content="Unofficial fan visualizer for “C2 (A Season In Between)”. Nothing posted yet. Asking first.">
+<meta name="twitter:image" content="https://easierbycode.com/teamsleep/card.jpg">
+<meta name="twitter:image:alt" content="Two pixel-art fighters on a night rooftop, one landing a punch, with the words: Unofficial, fan-made. A permission request to Team Sleep.">
+
+<link rel="icon" href="/favicon-32x32.png" sizes="32x32">
+<style>
+@font-face { font-family: 'Orbitron'; font-style: normal; font-weight: 400 900; src: url('/fonts/Orbitron.woff2') format('woff2'); font-display: swap; }
+:root {
+  --bg: #0b0716; --panel: #160f2b; --panel2: #1d1438; --line: #3a2c66;
+  --text: #f2f0fa; --muted: #b8b2d3; --gold: #ffd36b; --pink: #ff4f9a; --cyan: #41e0ff; --green: #7dffb0;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--bg); color: var(--text);
+  font: 17px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background-image: radial-gradient(1200px 500px at 80% -10%, rgba(255,79,154,.18), transparent 60%),
+                    radial-gradient(900px 500px at -10% 10%, rgba(65,224,255,.12), transparent 60%);
+}
+a { color: var(--gold); }
+.wrap { max-width: 980px; margin: 0 auto; padding: 20px 18px 60px; }
+.badge { display: inline-block; background: var(--gold); color: #140c1e; font: 700 13px/1 ui-monospace, Menlo, Consolas, monospace;
+  letter-spacing: .06em; padding: 8px 12px; border-radius: 8px; text-transform: uppercase; }
+h1, h2, .stat b { font-family: 'Orbitron', system-ui, sans-serif; }
+h1 { font-size: clamp(28px, 6vw, 46px); line-height: 1.1; margin: 14px 0 8px; }
+h2 { font-size: clamp(18px, 3.6vw, 22px); letter-spacing: .03em; margin: 0 0 12px; color: var(--cyan); text-transform: uppercase; }
+.lede { color: var(--muted); font-size: 18px; margin: 0 0 20px; max-width: 720px; }
+section { margin-top: 26px; }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 18px; }
+
+/* video */
+.player { background: #000; border-radius: 14px; overflow: hidden; border: 1px solid var(--line); box-shadow: 0 10px 40px rgba(0,0,0,.5); }
+.player video { display: block; width: 100%; height: auto; max-height: 78vh; background: #000; }
+.toggle { display: flex; gap: 8px; margin: 10px 0 0; flex-wrap: wrap; }
+.toggle button { font: 600 14px system-ui, sans-serif; color: var(--text); background: var(--panel2); border: 1px solid var(--line);
+  border-radius: 999px; padding: 8px 14px; cursor: pointer; }
+.toggle button[aria-pressed="true"] { background: var(--gold); color: #140c1e; border-color: var(--gold); }
+.small { color: var(--muted); font-size: 14px; }
+
+/* the message */
+.msg { position: relative; background: #fff; color: #14101f; border-radius: 18px 18px 18px 4px; padding: 16px 18px; max-width: 680px; font-size: 17px; }
+.msg-from { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; color: var(--muted); font-size: 14px; }
+.msg-from .av { width: 34px; height: 34px; border-radius: 50%; background: url('/me-pixelart.png') center/cover, var(--panel2); border: 2px solid var(--gold); image-rendering: pixelated; }
+.msg p { margin: 0 0 10px; } .msg p:last-child { margin: 0; }
+.msg a { color: #6b2bd9; }
+
+/* 30-second version */
+.steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; counter-reset: s; }
+.step { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 14px 14px 16px; position: relative; }
+.step::before { counter-increment: s; content: counter(s); position: absolute; top: -12px; left: 14px; width: 26px; height: 26px; border-radius: 50%;
+  background: var(--pink); color: #fff; font: 800 14px/26px 'Orbitron', sans-serif; text-align: center; }
+.step h3 { margin: 6px 0 6px; font-size: 13px; letter-spacing: .12em; text-transform: uppercase; color: var(--gold); }
+.step p { margin: 0; font-size: 15.5px; }
+
+/* stats */
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
+.stat { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 14px; text-align: center; }
+.stat b { display: block; font-size: 30px; color: var(--green); }
+.stat span { color: var(--muted); font-size: 14px; }
+
+/* pipeline */
+.pipe { display: flex; flex-wrap: wrap; align-items: stretch; gap: 8px; }
+.pipe div { flex: 1 1 150px; background: var(--panel2); border: 1px solid var(--line); border-radius: 12px; padding: 12px; font-size: 15px; position: relative; }
+.pipe div b { display: block; color: var(--cyan); font-size: 13px; letter-spacing: .1em; text-transform: uppercase; margin-bottom: 4px; }
+.beat { display: grid; grid-template-columns: 70px 1fr; gap: 6px 10px; align-items: center; font: 13px ui-monospace, Menlo, Consolas, monospace; margin-top: 14px; }
+.lane { height: 18px; border-radius: 6px; background: repeating-linear-gradient(90deg, rgba(255,255,255,.06) 0 1px, transparent 1px 25%); position: relative; overflow: hidden; }
+.lane i { position: absolute; top: 3px; bottom: 3px; width: 6px; border-radius: 3px; }
+.lane.kick i { background: var(--cyan); } .lane.snare i { background: var(--pink); } .lane.hit i { background: var(--gold); width: 12px; }
+
+/* answers */
+.answers { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+.ans { border-radius: 14px; padding: 14px; border: 1px solid var(--line); background: var(--panel); }
+.ans h3 { margin: 0 0 6px; font-size: 18px; }
+.ans.yes h3 { color: var(--green); } .ans.credit h3 { color: var(--gold); } .ans.no h3 { color: var(--pink); }
+.ans p { margin: 0; font-size: 15.5px; }
+
+.glossary dt { font-weight: 700; color: var(--gold); margin-top: 10px; }
+.glossary dd { margin: 2px 0 0; color: var(--text); }
+footer { margin-top: 34px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; }
+@media (prefers-reduced-motion: no-preference) { .lane.snare i { animation: pulse 1.6s ease-in-out infinite; } }
+@keyframes pulse { 50% { opacity: .45; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+
+  <span class="badge">Unofficial · fan-made · not affiliated with Team Sleep</span>
+  <h1>A quick ask for Team Sleep about “C2”</h1>
+  <p class="lede">I made an arcade-style music visualizer for <b>“C2 (A Season In Between)”</b>. I haven’t posted it anywhere, and I won’t without your okay. Watch it below, then tell me yes, yes with credit, or no.</p>
+
+  <section id="watch" aria-label="The visualizer">
+    <div class="player">
+      <video id="v" controls playsinline preload="metadata" poster="/teamsleep/poster.jpg">
+        <source src="/mv/c2-music-video.mp4" type="video/mp4">
+        Your browser can’t play this video. <a href="/mv/c2-music-video.mp4">Open the MP4</a>.
+      </video>
+    </div>
+    <div class="toggle" role="group" aria-label="Choose a version">
+      <button type="button" data-src="/mv/c2-music-video.mp4" data-poster="/teamsleep/poster.jpg" aria-pressed="true">Full video · 16:9 · 3:12</button>
+      <button type="button" data-src="/mv/c2-short.mp4" data-poster="/teamsleep/poster-short.jpg" aria-pressed="false">Short · 9:16 · 0:57</button>
+    </div>
+    <p class="small">Sound on. Full length plays the whole song; the Short is a 57-second vertical cut.</p>
+  </section>
+
+  <section aria-label="The message">
+    <h2>The message</h2>
+    <div class="msg-from"><span class="av" aria-hidden="true"></span> Daniel · codemonkey.games</div>
+    <div class="msg">
+      <p>Hey Donk, I’m Daniel from codemonkey.games, and I made an unofficial arcade-style visualizer for C2 (A Season In Between) where the fighters punch on the snares and flash on the big hits: <a href="#watch">watch it here</a>.</p>
+      <p>I’d love to share it, but only with your blessing, so I’m asking before I post it anywhere. If you’re open to it, I’m happy to credit and link Team Sleep however you like, or take it down if you’d rather I didn’t.</p>
+    </div>
+  </section>
+
+  <section aria-label="The 30-second version">
+    <h2>Just woke up? The 30-second version</h2>
+    <div class="steps">
+      <div class="step"><h3>Who</h3><p>Daniel, an independent game developer who runs the studio <a href="https://codemonkey.games">codemonkey.games</a> and makes retro arcade games and music-video tools.</p></div>
+      <div class="step"><h3>What</h3><p>A fan-made, <b>unofficial</b> visualizer for Team Sleep’s “C2 (A Season In Between)”: two pixel fighters on a night rooftop, scored to the song.</p></div>
+      <div class="step"><h3>Status</h3><p><b>Not posted anywhere.</b> No YouTube, no TikTok, no socials. This page isn’t listed in search engines. It exists so you can see it before anyone else does.</p></div>
+      <div class="step"><h3>The ask</h3><p>Is it okay to share? Yes, yes with credit your way, or no. All three are fine answers.</p></div>
+    </div>
+  </section>
+
+  <section aria-label="By the numbers">
+    <h2>By the numbers</h2>
+    <div class="stats">
+      <div class="stat"><b>3:12</b><span>full song, start to finish</span></div>
+      <div class="stat"><b>~150</b><span>BPM the drum listener locked onto</span></div>
+      <div class="stat"><b>97%</b><span>of punches land within one frame of a snare</span></div>
+      <div class="stat"><b>0</b><span>public posts so far</span></div>
+    </div>
+  </section>
+
+  <section aria-label="How it was made">
+    <h2>How it was made</h2>
+    <div class="pipe">
+      <div><b>1 · Listen</b>The song goes into MV Creator, Daniel’s own music-video tool, which finds the beat grid and the drum hits.</div>
+      <div><b>2 · Map</b>Snares become punches, kicks become stomps, the biggest hits flash the screen. Bar lines call ROUND 1, ROUND 2, FINAL ROUND.</div>
+      <div><b>3 · Draw</b>Original pixel art at 480×270, scaled up 4× with scanlines, in an early-’90s arcade style. No album art, no logos.</div>
+      <div><b>4 · Render</b>Exported to 1080p video plus a vertical Short with ffmpeg. Lyrics are not shown on screen.</div>
+    </div>
+    <div class="beat" aria-hidden="true">
+      <span>KICK</span><div class="lane kick"><i style="left:0%"></i><i style="left:12.5%"></i><i style="left:25%"></i><i style="left:37.5%"></i><i style="left:50%"></i><i style="left:62.5%"></i><i style="left:75%"></i><i style="left:87.5%"></i></div>
+      <span>SNARE</span><div class="lane snare"><i style="left:6.25%"></i><i style="left:18.75%"></i><i style="left:31.25%"></i><i style="left:43.75%"></i><i style="left:56.25%"></i><i style="left:68.75%"></i><i style="left:81.25%"></i><i style="left:93.75%"></i></div>
+      <span>FLASH</span><div class="lane hit"><i style="left:0%"></i><i style="left:50%"></i></div>
+    </div>
+    <p class="small">Picture of the idea: each pink snare mark is a punch on screen, each blue kick is a stomp, each gold mark is a flash.</p>
+  </section>
+
+  <section aria-label="How to answer">
+    <h2>How to answer</h2>
+    <div class="answers">
+      <div class="ans yes"><h3>Yes</h3><p>I share it and link Team Sleep.</p></div>
+      <div class="ans credit"><h3>Yes, with your credit</h3><p>Tell me the exact credit, links or tags you want, and where it’s okay to post.</p></div>
+      <div class="ans no"><h3>No</h3><p>It stays private, and I take this page down. No hard feelings.</p></div>
+    </div>
+    <p class="small">The easiest way to answer is to reply in the DM where you got this link.</p>
+  </section>
+
+  <section aria-label="Context">
+    <h2>Context, if you need it</h2>
+    <div class="card">
+      <dl class="glossary">
+        <dt>Team Sleep</dt><dd>The Sacramento band whose song this visualizer is set to. The song and its recording belong to Team Sleep and its rights holders.</dd>
+        <dt>“C2 (A Season In Between)”</dt><dd>The track title as it appears on Daniel’s copy of the song.</dd>
+        <dt>codemonkey.games</dt><dd>Daniel’s game studio. MV Creator is one of its tools.</dd>
+        <dt>Unofficial</dt><dd>Team Sleep didn’t make, commission or approve this. Nothing here should read as an endorsement.</dd>
+      </dl>
+    </div>
+  </section>
+
+  <footer>
+    Unofficial fan work by Daniel · <a href="https://codemonkey.games">codemonkey.games</a>. Not affiliated with or endorsed by Team Sleep. The music belongs to its rights holders; the visuals are original. If you’d rather this didn’t exist, say so and it comes down.
+  </footer>
+</main>
+<script>
+(() => {
+  const v = document.getElementById('v');
+  const btns = document.querySelectorAll('.toggle button');
+  btns.forEach(b => b.addEventListener('click', () => {
+    if (b.getAttribute('aria-pressed') === 'true') return;
+    btns.forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+    const playing = !v.paused;
+    v.poster = b.dataset.poster;
+    v.src = b.dataset.src;
+    v.load();
+    if (playing) v.play().catch(() => {});
+  }));
+})();
+</script>
+</body>
+</html>
