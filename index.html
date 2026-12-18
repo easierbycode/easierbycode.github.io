@@ -50,6 +50,26 @@ body {
     color: #57585a;
     font-family: Consolas, Monaco, 'Andale Mono', monospace;
     margin-bottom: 0;
+    /* a whole-pixel line, so the logo beside it can sit on whole pixels */
+    height: 26px;
+    line-height: 26px;
+}
+/* cm-logo.png is pixel art at 1x: 328x21, 21 rows on the same 26px line as the
+   <pre> logo (2px above, 3px below). Script below scales it by a whole number
+   of device pixels and snaps it to the device-pixel grid. */
+.cm-logo {
+    display: block;
+    padding-top: 1rem;
+    margin-right: 1rem;
+}
+.cm-logo img {
+    display: block;
+    width: 328px;
+    height: 21px;
+    margin: 2px 0 3px;
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
+    -ms-interpolation-mode: nearest-neighbor;
 }
 .placeholders {
     text-align: center;
@@ -122,6 +142,7 @@ body {
       <div class="container">
         <nav class="nav blog-nav">
           <a class='navbar-brand' data-iframe='monkey-kombat' style="cursor: pointer;"><pre>&lt;code> 🐵ᕗ ─=≡ΣO))  x⸑x &lt;/code></pre></a>
+          <a class="cm-logo" href="https://codemonkey.games/" title="codemonkey.games"><img src="cm-logo.png" width="328" height="21" alt="CODEMONKEY.GAMES"></a>
           <a class="nav-link active" href="https://Community43.org/gd">Work</a>
           <a class="nav-link" href="https://codemonkeygames.tumblr.com">Blog</a>
           <a class="nav-link gamepad-launcher" href="#" id="gamepadBtn" title="Launch Game">🎮</a>
@@ -2004,5 +2025,36 @@ return Tether;
 
     <script src="./script.js"></script>
     <script src="./c2-bg.js"></script>
+    <script>
+    // Keep cm-logo pixel-perfect: each art pixel is a whole number of device
+    // pixels (largest that keeps it within the 26px line), and its top-left
+    // corner lands on a device-pixel boundary.
+    (function () {
+      var img = document.querySelector('.cm-logo img');
+      if (!img) return;
+      var W = 328, H = 21, LINE = 26;
+      function fit() {
+        var dpr = window.devicePixelRatio || 1;
+        var k = Math.max(1, Math.floor(dpr * LINE / H));
+        var w = W * k / dpr, h = H * k / dpr;
+        img.style.width = w + 'px';
+        img.style.height = h + 'px';
+        var pad = (LINE - h) / 2;
+        img.style.marginTop = Math.round(pad * dpr) / dpr + 'px';
+        img.style.marginBottom = (LINE - h - Math.round(pad * dpr) / dpr) + 'px';
+        img.style.transform = '';
+        var r = img.getBoundingClientRect();
+        var dx = (Math.round(r.left * dpr) - r.left * dpr) / dpr;
+        var dy = (Math.round(r.top * dpr) - r.top * dpr) / dpr;
+        if (dx || dy) img.style.transform = 'translate(' + dx + 'px,' + dy + 'px)';
+      }
+      var t;
+      function soon() { clearTimeout(t); t = setTimeout(fit, 50); }
+      window.addEventListener('resize', soon);
+      window.addEventListener('load', fit);
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+      fit();
+    })();
+    </script>
   </body>
 </html>
