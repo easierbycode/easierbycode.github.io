@@ -97,10 +97,14 @@ body {
 
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="gamepad.css">
+    <link rel="stylesheet" href="c2-bg.css">
 </head>
 
   <body>
     <blink></blink>
+
+    <!-- C2 music video, the background while no game is open (c2-bg.js) -->
+    <div id="c2-bg" aria-hidden="true"><video muted loop playsinline preload="auto" disablepictureinpicture tabindex="-1"></video></div>
 
     <!-- Secret touch haptic feedback confirmation overlay -->
     <div id="haptic-confirm" style="
@@ -1999,5 +2003,6 @@ return Tether;
     </script>
 
     <script src="./script.js"></script>
+    <script src="./c2-bg.js"></script>
   </body>
 </html>

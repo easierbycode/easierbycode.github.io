@@ -1,0 +1,60 @@
+/* C2 music video as the home page's background (c2-bg.js).
+   It shows while no game is open; html.c2-bg-on is set by c2-bg.js, so
+   without JavaScript the page keeps its usual light look. */
+#c2-bg {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  background: #0b0716 center / cover no-repeat;
+  opacity: 0;
+  transition: opacity 0.8s ease;
+}
+#c2-bg video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+/* Dim the video so the page's words stay easy to read. */
+#c2-bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(11, 7, 22, 0.55) 0%, rgba(11, 7, 22, 0.4) 45%, rgba(11, 7, 22, 0.65) 100%);
+}
+html.c2-bg-on #c2-bg {
+  opacity: 1;
+}
+html.c2-bg-on,
+html.c2-bg-on body {
+  background-color: #0b0716;
+}
+html.c2-bg-on body {
+  background-color: transparent;
+}
+html.c2-bg-on .blog-header h1,
+html.c2-bg-on .placeholders h4 {
+  color: #fff;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.9);
+}
+html.c2-bg-on .blog-description {
+  color: rgba(255, 255, 255, 0.88);
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.9);
+}
+html.c2-bg-on .placeholders .text-muted {
+  color: rgba(255, 255, 255, 0.78) !important;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9);
+}
+html.c2-bg-on .section-header {
+  color: rgba(255, 255, 255, 0.75);
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9);
+}
+html.c2-bg-on .section-header span:after,
+html.c2-bg-on .section-header span:before {
+  background: rgba(255, 255, 255, 0.3);
+}
+html.c2-bg-on .placeholder img {
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.6);
+}
