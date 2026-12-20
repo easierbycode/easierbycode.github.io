@@ -6,16 +6,25 @@
 // removes it), so the video fades out and pauses then, and comes back after.
 // With prefers-reduced-motion or Save-Data on, only the still frame shows.
 // Phones held upright get the vertical Short's cut; wider screens the 16:9 one.
+// When C2 ends, the Midas demo (the 2002 word cloud) plays, then C2 again,
+// round and round.
 (function () {
   var wrap = document.getElementById('c2-bg');
   if (!wrap) return;
   var video = wrap.querySelector('video');
   var root = document.documentElement;
 
-  var SRC = {
-    wide: { video: '/mv/c2-bg.mp4', poster: '/mv/c2-bg.jpg' },
-    tall: { video: '/mv/c2-bg-portrait.mp4', poster: '/mv/c2-bg-portrait.jpg' }
-  };
+  var PLAYLIST = [
+    { // C2
+      wide: { video: '/mv/c2-bg.mp4', poster: '/mv/c2-bg.jpg' },
+      tall: { video: '/mv/c2-bg-portrait.mp4', poster: '/mv/c2-bg-portrait.jpg' }
+    },
+    { // Midas (2002 top-10 word cloud)
+      wide: { video: '/mv/midas-bg.mp4', poster: '/mv/midas-bg.jpg' },
+      tall: { video: '/mv/midas-bg-portrait.mp4', poster: '/mv/midas-bg-portrait.jpg' }
+    }
+  ];
+  var track = 0;
 
   var reduce = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
   var tallQuery = window.matchMedia ? window.matchMedia('(orientation: portrait) and (max-aspect-ratio: 4/5)') : null;
@@ -34,7 +43,12 @@
     var next = tallQuery && tallQuery.matches ? 'tall' : 'wide';
     if (next === shape) return;
     shape = next;
-    var s = SRC[shape];
+    load();
+  }
+
+  function load() {
+    // Only C2's still frame shows when motion is off.
+    var s = PLAYLIST[stillOnly() ? 0 : track][shape];
     wrap.style.backgroundImage = 'url("' + s.poster + '")';
     video.poster = s.poster;
     if (stillOnly()) {
@@ -64,10 +78,17 @@
   }
 
   video.muted = true;
-  video.loop = true;
+  video.loop = false;
+  video.removeAttribute('loop');
   video.playsInline = true;
   video.setAttribute('muted', '');
   video.setAttribute('playsinline', '');
+
+  // C2 ends: play Midas; Midas ends: back to C2.
+  video.addEventListener('ended', function () {
+    track = (track + 1) % PLAYLIST.length;
+    load();
+  });
 
   pickShape();
   update();
