@@ -1,3 +1,6 @@
+I make shiny
+✨∃65x🏪⁷
+
 https://easierbycode.com/platformer.html
 
 Key File Paths:
