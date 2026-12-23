@@ -9,6 +9,41 @@
 <link rel="preload" href="./assets/fonts/orbitron-latin.woff2" as="font" type="font/woff2" crossorigin="anonymous">
 <link rel="preload" href="./assets/fonts/share-tech-mono-latin.woff2" as="font" type="font/woff2" crossorigin="anonymous">
 <link rel="stylesheet" href="./style.css">
+<style>
+/* This page only. Other wiki pages do not load this block. */
+body[data-page="timeline"] .week-track { display: flex; flex-direction: column; gap: 22px; margin: 18px 0 8px; }
+body[data-page="timeline"] .week {
+  position: relative; margin: 0; padding: 16px 18px 16px 78px;
+  border: 1px solid var(--line); background: color-mix(in oklab, var(--surface) 72%, #000);
+}
+body[data-page="timeline"] .week::before {
+  content: ""; position: absolute; left: 34px; top: 58px; bottom: -22px; width: 2px;
+  background: linear-gradient(var(--accent), var(--line));
+}
+body[data-page="timeline"] .week:last-child::before { display: none; }
+body[data-page="timeline"] .week-num {
+  position: absolute; left: 14px; top: 16px; width: 42px; height: 42px;
+  display: grid; place-items: center;
+  font-family: var(--font-display); font-weight: 800; font-size: 16px; letter-spacing: .02em;
+  color: var(--select-ink); background: var(--select); border: 1px solid var(--select);
+}
+body[data-page="timeline"] .week.tips .week-num {
+  background: transparent; color: var(--accent); border-color: var(--accent); font-size: 18px;
+}
+body[data-page="timeline"] .week h2 { margin: 4px 0 10px; font-size: clamp(17px, 2.2vw, 22px); letter-spacing: .06em; border-bottom: none; padding-bottom: 0; }
+body[data-page="timeline"] .week ul { margin: 0; }
+body[data-page="timeline"] .week li strong { color: var(--ink-hi); }
+body[data-page="timeline"] .closing {
+  margin-top: 26px; padding: 14px 16px; border: 1px solid var(--line); border-left: 3px solid var(--accent);
+  background: color-mix(in oklab, var(--surface) 85%, transparent);
+}
+@media (max-width: 600px) {
+  body[data-page="timeline"] .week { padding: 14px 12px 14px 60px; }
+  body[data-page="timeline"] .week-num { width: 36px; height: 36px; left: 10px; top: 14px; font-size: 14px; }
+  body[data-page="timeline"] .week::before { left: 27px; top: 52px; }
+  body[data-page="timeline"] .toc { display: block; }
+}
+</style>
 <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
 <script src="./app.js" defer></script>
 </head>
@@ -87,9 +122,97 @@
     <div class="crumbs"><a href="./index.html">Wiki</a> › <span>Gameplay &amp; Design</span> › <span>Timeline: 7-week plan</span></div>
     <article class="article">
       <h1 class="page-title">Timeline: 7-week plan</h1>
-      
+      <nav class="toc" aria-label="On this page"><div class="toc-title">On this page</div><ul>
+<li class="lvl2"><a href="#week-1-planning-and-setup">Week 1: Planning and Setup</a></li>
+<li class="lvl2"><a href="#week-2-core-mechanics-and-first-level">Week 2: Core Mechanics and First Level</a></li>
+<li class="lvl2"><a href="#week-3-level-expansion-and-boss-development">Week 3: Level Expansion and Boss Development</a></li>
+<li class="lvl2"><a href="#week-4-art-and-sound-integration">Week 4: Art and Sound Integration</a></li>
+<li class="lvl2"><a href="#week-5-integration-and-secret-content">Week 5: Integration and Secret Content</a></li>
+<li class="lvl2"><a href="#week-6-testing-tweaking-and-android-build">Week 6: Testing, Tweaking, and Android Build</a></li>
+<li class="lvl2"><a href="#week-7-final-polishing-and-submission">Week 7: Final Polishing and Submission</a></li>
+<li class="lvl2"><a href="#additional-tips">Additional Tips:</a></li>
+</ul></nav>
       <div class="body">
-<p>Given your specifics, here&#x27;s how you might structure your 7-week plan for a Phaser.js game with Cordova for Android:<br>### Week 1: Planning and Setup- **Concept Finalization:** Detail the theme, gameplay mechanics, characters, bosses, and level design.- **Setup Development Environment:**  - Install Node.js for Phaser.js.  - Set up Android SDK for Cordova.  - Choose an IDE (like Visual Studio Code).- **Phaser.js Basics:** Create a basic project, set up scenes for different levels, main menu, etc.<br>### Week 2: Core Mechanics and First Level- **Game Mechanics:** Implement the player movement, basic interactions, and the first level&#x27;s gameplay.- **Art Style:** Decide on the art style. Start with simple sprites or download free assets to prototype.- **First Boss:** Design and partially implement the first boss&#x27;s behavior.<br>### Week 3: Level Expansion and Boss Development- **Levels 2 to 4:** Develop the structure for these levels, including unique mechanics if any.- **Boss Design:** Implement the remaining regular bosses. Each should introduce new challenges or patterns.<br>### Week 4: Art and Sound Integration- **Replace Prototypes:** Start integrating final or near-final graphics. - **Music and SFX:** Add background music and sound effects. Look for royalty-free or create simple tunes.- **Secret Mechanics:** Begin implementing mechanics for the secret bosses and level, but keep their access hidden.<br>### Week 5: Integration and Secret Content- **All Levels:** Ensure all levels are playable from start to finish with placeholder feedback for win/lose conditions.- **Secret Content:** Fully implement the secret bosses and level. Ensure there are clues or ways to unlock these in-game.<br>### Week 6: Testing, Tweaking, and Android Build- **Testing:** Extensive playtesting to find bugs, balance issues, or any gameplay problems.- **Optimization:** Optimize performance, especially for mobile devices.- **Cordova:** Prepare the game for Android. Use Cordova to wrap your Phaser.js game into an Android app. Begin testing on actual devices.<br>### Week 7: Final Polishing and Submission- **Polish:** Final art touches, sound adjustments, UI/UX polish.- **Debugging:** Address any remaining issues from testing.- **Build and Test:** Do several builds to ensure compatibility across different Android devices.- **Documentation:** Write up game instructions, credits, and any necessary documentation for app stores.- **Submission:** Prepare for submission to the Google Play Store. This includes creating promotional materials, screenshots, and descriptions.<br>### Additional Tips:- **Scope Management:** Given the time constraint, be ready to cut features if they&#x27;re too ambitious. Quality over quantity.- **Version Control:** Use Git or another version control system from day one. This will save you from potential disasters.- **Community and Resources:** Utilize the Phaser community for troubleshooting. There are many resources and forums where you can get quick help.<br>Remember, making a game, even a small one, in 7 weeks is intense. Stay flexible with your plan; if something takes longer than expected, you might need to simplify other aspects. Good luck with your game development journey!</p>
+<p>Given your specifics, here's how you might structure your 7-week plan for a Phaser.js game with Cordova for Android:</p>
+<div class="week-track">
+<section class="week" id="week-1-planning-and-setup">
+  <span class="week-num" aria-hidden="true">1</span>
+  <h2>Week 1: Planning and Setup<a class="anchor" href="#week-1-planning-and-setup" aria-label="Link to this section">#</a></h2>
+  <ul>
+    <li><strong>Concept Finalization:</strong> Detail the theme, gameplay mechanics, characters, bosses, and level design.</li>
+    <li><strong>Setup Development Environment:</strong><div class="nested"><ul>
+      <li>Install Node.js for Phaser.js.</li>
+      <li>Set up Android SDK for Cordova.</li>
+      <li>Choose an IDE (like Visual Studio Code).</li>
+    </ul></div></li>
+    <li><strong>Phaser.js Basics:</strong> Create a basic project, set up scenes for different levels, main menu, etc.</li>
+  </ul>
+</section>
+<section class="week" id="week-2-core-mechanics-and-first-level">
+  <span class="week-num" aria-hidden="true">2</span>
+  <h2>Week 2: Core Mechanics and First Level<a class="anchor" href="#week-2-core-mechanics-and-first-level" aria-label="Link to this section">#</a></h2>
+  <ul>
+    <li><strong>Game Mechanics:</strong> Implement the player movement, basic interactions, and the first level's gameplay.</li>
+    <li><strong>Art Style:</strong> Decide on the art style. Start with simple sprites or download free assets to prototype.</li>
+    <li><strong>First Boss:</strong> Design and partially implement the first boss's behavior.</li>
+  </ul>
+</section>
+<section class="week" id="week-3-level-expansion-and-boss-development">
+  <span class="week-num" aria-hidden="true">3</span>
+  <h2>Week 3: Level Expansion and Boss Development<a class="anchor" href="#week-3-level-expansion-and-boss-development" aria-label="Link to this section">#</a></h2>
+  <ul>
+    <li><strong>Levels 2 to 4:</strong> Develop the structure for these levels, including unique mechanics if any.</li>
+    <li><strong>Boss Design:</strong> Implement the remaining regular bosses. Each should introduce new challenges or patterns.</li>
+  </ul>
+</section>
+<section class="week" id="week-4-art-and-sound-integration">
+  <span class="week-num" aria-hidden="true">4</span>
+  <h2>Week 4: Art and Sound Integration<a class="anchor" href="#week-4-art-and-sound-integration" aria-label="Link to this section">#</a></h2>
+  <ul>
+    <li><strong>Replace Prototypes:</strong> Start integrating final or near-final graphics.</li>
+    <li><strong>Music and SFX:</strong> Add background music and sound effects. Look for royalty-free or create simple tunes.</li>
+    <li><strong>Secret Mechanics:</strong> Begin implementing mechanics for the secret bosses and level, but keep their access hidden.</li>
+  </ul>
+</section>
+<section class="week" id="week-5-integration-and-secret-content">
+  <span class="week-num" aria-hidden="true">5</span>
+  <h2>Week 5: Integration and Secret Content<a class="anchor" href="#week-5-integration-and-secret-content" aria-label="Link to this section">#</a></h2>
+  <ul>
+    <li><strong>All Levels:</strong> Ensure all levels are playable from start to finish with placeholder feedback for win/lose conditions.</li>
+    <li><strong>Secret Content:</strong> Fully implement the secret bosses and level. Ensure there are clues or ways to unlock these in-game.</li>
+  </ul>
+</section>
+<section class="week" id="week-6-testing-tweaking-and-android-build">
+  <span class="week-num" aria-hidden="true">6</span>
+  <h2>Week 6: Testing, Tweaking, and Android Build<a class="anchor" href="#week-6-testing-tweaking-and-android-build" aria-label="Link to this section">#</a></h2>
+  <ul>
+    <li><strong>Testing:</strong> Extensive playtesting to find bugs, balance issues, or any gameplay problems.</li>
+    <li><strong>Optimization:</strong> Optimize performance, especially for mobile devices.</li>
+    <li><strong>Cordova:</strong> Prepare the game for Android. Use Cordova to wrap your Phaser.js game into an Android app. Begin testing on actual devices.</li>
+  </ul>
+</section>
+<section class="week" id="week-7-final-polishing-and-submission">
+  <span class="week-num" aria-hidden="true">7</span>
+  <h2>Week 7: Final Polishing and Submission<a class="anchor" href="#week-7-final-polishing-and-submission" aria-label="Link to this section">#</a></h2>
+  <ul>
+    <li><strong>Polish:</strong> Final art touches, sound adjustments, UI/UX polish.</li>
+    <li><strong>Debugging:</strong> Address any remaining issues from testing.</li>
+    <li><strong>Build and Test:</strong> Do several builds to ensure compatibility across different Android devices.</li>
+    <li><strong>Documentation:</strong> Write up game instructions, credits, and any necessary documentation for app stores.</li>
+    <li><strong>Submission:</strong> Prepare for submission to the Google Play Store. This includes creating promotional materials, screenshots, and descriptions.</li>
+  </ul>
+</section>
+<section class="week tips" id="additional-tips">
+  <span class="week-num" aria-hidden="true">+</span>
+  <h2>Additional Tips:<a class="anchor" href="#additional-tips" aria-label="Link to this section">#</a></h2>
+  <ul>
+    <li><strong>Scope Management:</strong> Given the time constraint, be ready to cut features if they're too ambitious. Quality over quantity.</li>
+    <li><strong>Version Control:</strong> Use Git or another version control system from day one. This will save you from potential disasters.</li>
+    <li><strong>Community and Resources:</strong> Utilize the Phaser community for troubleshooting. There are many resources and forums where you can get quick help.</li>
+  </ul>
+</section>
+</div>
+<p class="closing">Remember, making a game, even a small one, in 7 weeks is intense. Stay flexible with your plan; if something takes longer than expected, you might need to simplify other aspects. Good luck with your game development journey!</p>
       </div>
     </article>
     <nav class="prevnext" aria-label="Previous and next page"><a class="pn prev" href="./store-2028.html"><span>← Previous</span><strong>2028 by easierbycode (store page &amp; controls)</strong></a><a class="pn next" href="./todo.html"><span>Next →</span><strong>TO-DO</strong></a></nav>

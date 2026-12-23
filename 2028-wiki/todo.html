@@ -9,6 +9,36 @@
 <link rel="preload" href="./assets/fonts/orbitron-latin.woff2" as="font" type="font/woff2" crossorigin="anonymous">
 <link rel="preload" href="./assets/fonts/share-tech-mono-latin.woff2" as="font" type="font/woff2" crossorigin="anonymous">
 <link rel="stylesheet" href="./style.css">
+<style>
+/* This page only. Other wiki pages do not load this block. */
+body[data-page="todo"] .release-block {
+  margin: 0 0 26px; padding: 14px 14px 10px;
+  border: 1px solid var(--line); border-left: 3px solid var(--accent);
+  background: color-mix(in oklab, var(--surface) 62%, #000);
+}
+body[data-page="todo"] .release-block h2 { margin: 0 0 8px; font-size: clamp(16px, 2.4vw, 22px); }
+body[data-page="todo"] .release-lead { margin: 0 0 8px; color: var(--ink-dim); }
+body[data-page="todo"] ul.release-check { list-style: none; padding-left: 0; margin: 6px 0 4px; }
+body[data-page="todo"] ul.release-check > li {
+  display: flex; align-items: flex-start; gap: 10px; margin: 8px 0;
+}
+body[data-page="todo"] ul.release-check button.box {
+  flex: 0 0 44px; width: 44px; height: 44px; margin: 0; padding: 0;
+  border: 1px solid var(--line-hi); background: #020602; color: var(--select);
+  font: 22px/1 var(--font-mono); cursor: pointer;
+}
+body[data-page="todo"] ul.release-check button.box:hover,
+body[data-page="todo"] ul.release-check button.box:focus-visible {
+  border-color: var(--select); box-shadow: 0 0 0 1px var(--select);
+}
+body[data-page="todo"] ul.release-check li > span { padding-top: 10px; min-width: 0; }
+body[data-page="todo"] ul.release-check li.done > span { text-decoration: line-through; color: var(--ink-dim); }
+body[data-page="todo"] ul.release-check a { overflow-wrap: anywhere; }
+@media (max-width: 600px) {
+  body[data-page="todo"] .toc { display: block; }
+  body[data-page="todo"] .release-block { padding: 12px 10px 8px; }
+}
+</style>
 <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
 <script src="./app.js" defer></script>
 </head>
@@ -87,8 +117,38 @@
     <div class="crumbs"><a href="./index.html">Wiki</a> › <span>Gameplay &amp; Design</span> › <span>TO-DO</span></div>
     <article class="article">
       <h1 class="page-title">TO-DO</h1>
-      <nav class="toc" aria-label="On this page"><div class="toc-title">On this page</div><ul><li class="lvl4"><a href="#new-loadscene">new LoadScene</a></li><li class="lvl4"><a href="#overloadscene">OverloadScene</a></li><li class="lvl4"><a href="#create-spritehub-standalone">create SpriteHub standalone</a></li></ul></nav>
+      <nav class="toc" aria-label="On this page"><div class="toc-title">On this page</div><ul><li class="lvl2"><a href="#beta-january-7-2027">Beta — January 7, 2027</a></li><li class="lvl2"><a href="#rc0-january-23-2027">RC0 — January 23, 2027</a></li><li class="lvl4"><a href="#new-loadscene">new LoadScene</a></li><li class="lvl4"><a href="#overloadscene">OverloadScene</a></li><li class="lvl4"><a href="#create-spritehub-standalone">create SpriteHub standalone</a></li></ul></nav>
       <div class="body">
+<section class="release-block" id="beta-january-7-2027">
+  <h2>Beta — January 7, 2027<a class="anchor" href="#beta-january-7-2027" aria-label="Link to this section">#</a></h2>
+  <ul class="todo release-check">
+    <li data-check-id="beta-maker"><button type="button" class="box" role="checkbox" aria-checked="false" aria-label="Release the maker">☐</button> <span>Release the maker, the level editor at <a href="https://codemonkey.games" target="_blank" rel="noopener">codemonkey.games</a></span></li>
+    <li data-check-id="beta-slot1"><button type="button" class="box" role="checkbox" aria-checked="false" aria-label="Load 2028 in slot 1">☐</button> <span>Load 2028 (PЯΣ$†ϪεИT Σv†Ɫ) in slot 1 as the one available demo game</span></li>
+    <li data-check-id="beta-play"><button type="button" class="box" role="checkbox" aria-checked="false" aria-label="Confirm the demo plays">☐</button> <span>Confirm the demo plays at <a href="https://foo.codemonkey.games?turbo=1&amp;bfg=1" target="_blank" rel="noopener">foo.codemonkey.games?turbo=1&amp;bfg=1</a></span></li>
+    <li data-check-id="beta-apk"><button type="button" class="box" role="checkbox" aria-checked="false" aria-label="Build and publish the beta Android APK">☐</button> <span>Build and publish the beta Android APK</span></li>
+    <li data-check-id="beta-leaderboard"><button type="button" class="box" role="checkbox" aria-checked="false" aria-label="Verify the leaderboard and score notifications">☐</button> <span>Verify the leaderboard and score notifications</span></li>
+    <li data-check-id="beta-bulletsound"><button type="button" class="box" role="checkbox" aria-checked="false" aria-label="Reduce cannon bulletSound">☐</button> <span>Reduce cannon bulletSound by about 20%</span></li>
+    <li data-check-id="beta-play-button"><button type="button" class="box" role="checkbox" aria-checked="false" aria-label="Add a one-click Play button">☐</button> <span>Add a one-click Play button to the title screen after the player has seen the story</span></li>
+    <li data-check-id="beta-advscene"><button type="button" class="box" role="checkbox" aria-checked="false" aria-label="AdvScene with new story text">☐</button> <span>AdvScene with new story text</span></li>
+    <li data-check-id="beta-atlases"><button type="button" class="box" role="checkbox" aria-checked="false" aria-label="Fetch only needed assets">☐</button> <span>Fetch only needed assets and minimize the game_asset and game_ui atlases</span></li>
+    <li data-check-id="beta-atlas-overrides"><button type="button" class="box" role="checkbox" aria-checked="false" aria-label="Test atlas overrides">☐</button> <span>Test atlas overrides</span></li>
+  </ul>
+</section>
+<section class="release-block" id="rc0-january-23-2027">
+  <h2>RC0 — January 23, 2027<a class="anchor" href="#rc0-january-23-2027" aria-label="Link to this section">#</a></h2>
+  <ul class="todo release-check">
+    <li data-check-id="rc0-demos"><button type="button" class="box" role="checkbox" aria-checked="false" aria-label="Release all three demo games">☐</button> <span>Release all three demo games: 2028, rando, and UNKNOWN</span></li>
+    <li data-check-id="rc0-app-store"><button type="button" class="box" role="checkbox" aria-checked="false" aria-label="Ship Sh'M↑ Maker to the App Store">☐</button> <span>Ship Sh'M↑ Maker to the App Store</span></li>
+    <li data-check-id="rc0-beta-fixes"><button type="button" class="box" role="checkbox" aria-checked="false" aria-label="Fix issues found during the beta">☐</button> <span>Fix issues found during the beta</span></li>
+    <li data-check-id="rc0-apk"><button type="button" class="box" role="checkbox" aria-checked="false" aria-label="Build and publish the rc0 Android APK">☐</button> <span>Build and publish the rc0 Android APK</span></li>
+    <li data-check-id="rc0-sprite-listeners"><button type="button" class="box" role="checkbox" aria-checked="false" aria-label="Add live character sprite listeners">☐</button> <span>Add listeners/methods in PreloadScene and OverloadScene to update character sprites live on change</span></li>
+    <li data-check-id="rc0-change-player-data"><button type="button" class="box" role="checkbox" aria-checked="false" aria-label="Add changePlayerData">☐</button> <span>Add <code>changePlayerData()</code>, settable from game.json <code>playerDataCharacterName</code> and reloaded when <code>playerData</code> changes</span></li>
+    <li data-check-id="rc0-renames"><button type="button" class="box" role="checkbox" aria-checked="false" aria-label="Rename cagage and projectile events">☐</button> <span>Rename cagage to spgage, and CUSTOM_EVENT_TAMA_ADD / customEventtamaadd to CUSTOM_EVENT_PROJECTILE_ADD / customEventProjectileadd</span></li>
+    <li data-check-id="rc0-frame"><button type="button" class="box" role="checkbox" aria-checked="false" aria-label="Confirm PROPERTIES.frame usage">☐</button> <span>Confirm PROPERTIES.frame usage</span></li>
+    <li data-check-id="rc0-art"><button type="button" class="box" role="checkbox" aria-checked="false" aria-label="Store game art and pixel-perfect assets">☐</button> <span>Store game art in Notion and give every asset a final pixel-perfect version in a processed folder</span></li>
+    <li data-check-id="rc0-spritehub"><button type="button" class="box" role="checkbox" aria-checked="false" aria-label="SpriteHub standalone checklist">☐</button> <span>SpriteHub standalone: background-to-layer, Android build via Cordova, load a sprite sheet from file, clipboard, or URL, touch controls, automatic background color and sprite detection, and a configurable Firebase setup</span></li>
+  </ul>
+</section>
 <ul class="todo">
 <li class=""><span class="box" aria-hidden="true">☐</span> <span>go through image downloads, store game art to notion</span></li>
 <li class=""><span class="box" aria-hidden="true">☐</span> <span>create a processed folder, ensure all assets have a final pixel perfect version </span></li>
@@ -160,5 +220,43 @@
     <footer class="foot"><a href="https://mammoth-sea-787.notion.site/23d04b9d4ca9808ca6a3ff5aed79f892" target="_blank" rel="noopener">Source: Notion</a> · <a href="https://foo.codemonkey.games" target="_blank" rel="noopener">foo.codemonkey.games</a> · <a href="https://codemonkey.games" target="_blank" rel="noopener">CodeMonkey.Games</a></footer>
   </main>
 </div>
+<script>
+(function(){
+  var KEY = 'wiki-todo-release-checks';
+  var state = {};
+  try { state = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { state = {}; }
+  function save(){
+    try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {}
+  }
+  function apply(li, done){
+    li.classList.toggle('done', done);
+    var box = li.querySelector('button.box');
+    if (!box) return;
+    box.textContent = done ? '☑' : '☐';
+    box.setAttribute('aria-checked', done ? 'true' : 'false');
+  }
+  function toggle(li){
+    var id = li.getAttribute('data-check-id');
+    var done = !li.classList.contains('done');
+    apply(li, done);
+    state[id] = done;
+    save();
+  }
+  document.querySelectorAll('ul.release-check li[data-check-id]').forEach(function(li){
+    var id = li.getAttribute('data-check-id');
+    apply(li, !!state[id]);
+    var box = li.querySelector('button.box');
+    if (!box) return;
+    box.addEventListener('click', function(e){
+      e.preventDefault();
+      toggle(li);
+    });
+    li.addEventListener('click', function(e){
+      if (e.target.closest('a') || e.target.closest('button.box')) return;
+      toggle(li);
+    });
+  });
+})();
+</script>
 </body>
 </html>
