@@ -670,6 +670,11 @@
   color: #3cf0ff;
 }
 
+.ny-secrets-ascii {
+  font-family: "Lato", sans-serif;
+  color: #3cf0ff;
+}
+
 .ny-secrets-closehint {
   font-size: 0.9rem;
   color: rgba(255, 255, 255, 0.75);

@@ -118,7 +118,7 @@ body {
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="gamepad.css">
     <link rel="stylesheet" href="c2-bg.css?v=2027-01-01b">
-    <link rel="stylesheet" href="ny2027.css?v=2027-01-01d">
+    <link rel="stylesheet" href="ny2027.css?v=2027-01-01f">
 </head>
 
   <body>
@@ -210,18 +210,19 @@ body {
         <ul>
           <li>Tap or click Akuma in the hero.</li>
           <li>Touch the bottom-left and top-right corners of the screen at the same time.</li>
-          <li>Keyboard fallback: press <kbd>R</kbd>.</li>
-          <li>Gamepad: hold Select and press Down. Works with a Stadia controller and a generic USB SNES-style pad in Chrome on Android.</li>
+          <li>Keyboard: press <kbd>R</kbd>.</li>
+          <li>Gamepad: hold Select and press Down. Stadia uses Select as button 8 and D-pad Down as button 13. A generic USB SNES-style pad in Chrome on Android is also checked: Select is often button 8 or 6, and Down can be a button, a stick axis, or a hat switch.</li>
         </ul>
+        <p>Game Lab: touch the bottom-right and top-left corners at the same time. If both corner pairs are touched together, neither secret fires.</p>
         <p>Open this panel:</p>
         <ul>
           <li>Konami code: Up Up Down Down Left Right Left Right B A. Keyboard arrows plus B and A. Gamepad D-pad plus B and A. Touch: swipe that pattern, then tap the right half, then the left half.</li>
-          <li>Keyboard: the <kbd>`</kbd> / <kbd>~</kbd> key, with or without Shift, Ctrl, Alt, or Meta. Press it again to close.</li>
-          <li>Gamepad: click the left stick (L3).</li>
+          <li>Keyboard: the <kbd>`</kbd> or <kbd>~</kbd> key, with or without Shift, Ctrl, Alt, or Meta. Press it again to close.</li>
+          <li>Gamepad: click the left stick (L3). Press L3 again to close.</li>
         </ul>
-        <p>Daniel name reveal: type <kbd>D</kbd> <kbd>A</kbd> <kbd>N</kbd> <kbd>I</kbd> <kbd>E</kbd> <kbd>L</kbd>. Tap the ASCII name to copy it. Tap outside or press Esc to close.</p>
+        <p>Daniel name reveal: type <kbd>D</kbd> <kbd>A</kbd> <kbd>N</kbd> <kbd>I</kbd> <kbd>E</kbd> <kbd>L</kbd>. The ASCII name is <span class="ny-secrets-ascii">▓▒░ ♔ Daniel ♔ ░▒▓</span>. Tap the name, or press gamepad A while it is shown, to copy that exact string.</p>
         <p>Controller check: add <code>?padtest=1</code> to the homepage URL to see live button indices and axes.</p>
-        <p class="ny-secrets-closehint">Close with Esc, B, the ` key, L3, or a tap outside this panel.</p>
+        <p class="ny-secrets-closehint">Close the Secrets panel or the Daniel reveal with Esc, B, or a tap outside. The ` key and L3 also close this panel.</p>
         <button type="button" class="ny-secrets-close" id="ny-secrets-close">Close</button>
       </div>
     </div>
@@ -2149,9 +2150,9 @@ return Tether;
       });
     </script>
 
-    <script src="./script.js"></script>
+    <script src="./script.js?v=2027-01-01e"></script>
     <script src="./c2-bg.js?v=2027-01-01"></script>
-    <script src="./ny2027.js?v=2027-01-01d"></script>
+    <script src="./ny2027.js?v=2027-01-01e"></script>
     <script>
     // Keep cm-logo pixel-perfect: each art pixel is a whole number of device
     // pixels (largest that keeps it within the 26px line), and its top-left

@@ -208,11 +208,30 @@
     later(sgsTimers, finishReset, 5600);
   }
 
-  window.nyClaimCornerSecret = function () {
-    if (!hero) return false;
+  // Bottom-left + top-right starts the Raging Demon. The reverse pair is Game Lab.
+  document.addEventListener('touchstart', function (e) {
+    if (!hero || e.touches.length < 2) return;
+    if (document.querySelector('body > iframe')) return;
+    var w = window.innerWidth;
+    var h = window.innerHeight;
+    var size = 0.25;
+    var topLeft = false;
+    var topRight = false;
+    var bottomLeft = false;
+    var bottomRight = false;
+    for (var i = 0; i < e.touches.length; i++) {
+      var touch = e.touches[i];
+      if (touch.clientX < w * size && touch.clientY < h * size) topLeft = true;
+      if (touch.clientX > w * (1 - size) && touch.clientY < h * size) topRight = true;
+      if (touch.clientX < w * size && touch.clientY > h * (1 - size)) bottomLeft = true;
+      if (touch.clientX > w * (1 - size) && touch.clientY > h * (1 - size)) bottomRight = true;
+    }
+    var ragingDemon = bottomLeft && topRight;
+    var gameLab = topLeft && bottomRight;
+    if (!ragingDemon || gameLab) return;
+    e.preventDefault();
     playRagingDemon();
-    return true;
-  };
+  }, { passive: false });
 
   function typingTarget(el) {
     if (!el) return false;
