@@ -273,6 +273,12 @@ makeLongPress('games/evil-invaders/index.html?turbo=1&audio=1', '2019-es7/phaser
 
     if (!hasTopRight || !hasBottomLeft) return;
 
+    // The New Year hero uses this same corner touch for the Raging Demon.
+    if (window.nyClaimCornerSecret && window.nyClaimCornerSecret()) {
+      e.preventDefault();
+      return;
+    }
+
     e.preventDefault();
     if (navigator.vibrate) navigator.vibrate([80, 40, 80, 40, 150]);
 

@@ -16,9 +16,10 @@
   overflow: hidden;
   margin: 0 0 1.5rem;
   padding: 1.25rem 0 1.75rem;
+  /* Solid enough that the C2 video lettering (TEAM SLEEP) cannot show through the hero copy. */
   background:
-    radial-gradient(80% 70% at 50% 0%, rgba(255, 60, 172, 0.22), transparent 60%),
-    linear-gradient(180deg, rgba(11, 7, 22, 0.72), rgba(11, 7, 22, 0.28) 70%, transparent);
+    radial-gradient(80% 70% at 50% 0%, rgba(255, 60, 172, 0.28), transparent 62%),
+    linear-gradient(180deg, rgba(11, 7, 22, 0.96), rgba(11, 7, 22, 0.92) 78%, rgba(11, 7, 22, 0.88));
 }
 
 .ny-hero-inner,
@@ -61,7 +62,10 @@
 .ny-tagline {
   margin: 0.7rem auto 1rem;
   max-width: 36rem;
-  color: rgba(255, 255, 255, 0.9);
+  padding: 0.45rem 0.7rem;
+  border-radius: 10px;
+  color: #fff;
+  background: rgba(11, 7, 22, 0.78);
   text-shadow: 0 1px 10px rgba(0, 0, 0, 0.85);
 }
 
@@ -155,9 +159,24 @@
 .ny-akuma {
   width: 160px;
   height: 160px;
+  padding: 0;
+  border: 0;
+  background-color: transparent;
   background-image: url("ny2027/akuma-idle.png");
   background-size: 320px 160px;
   animation: ny-akuma-idle 0.7s steps(2) infinite;
+  cursor: pointer;
+}
+
+.ny-akuma:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 4px;
+}
+
+.ny-fighter-akuma {
+  position: relative;
+  z-index: 4;
+  transition: transform 0.55s steps(6);
 }
 
 .ny-hero.is-fireball .ny-akuma {
@@ -249,6 +268,9 @@
 .ny-store-head {
   text-align: center;
   margin-bottom: 1rem;
+  padding: 0.7rem 0.8rem 0.85rem;
+  border-radius: 12px;
+  background: rgba(11, 7, 22, 0.78);
 }
 
 .ny-concept {
@@ -516,8 +538,251 @@
   .ny-hero.is-cheer .ny-daniel { background-size: 160px 160px; animation-name: ny-daniel-win-sm; }
   .ny-gouhadouken { left: 22%; bottom: 58px; width: 42px; height: 64px; background-size: 126px 64px; }
   .ny-hero.is-fireball .ny-gouhadouken { animation-name: ny-shot-sm; }
+  .ny-tagline { margin-bottom: 0.55rem; }
+  .ny-fighter figcaption {
+    padding: 0.15rem 0.4rem;
+    border-radius: 6px;
+    background: rgba(11, 7, 22, 0.82);
+  }
   .ny-arcade { grid-template-columns: 1fr; }
   .ny-hot-cmg { left: 8%; top: 22%; width: 26%; height: 18%; }
+}
+
+/* Raging Demon. Hit flashes stay at or under 3 per second. */
+.ny-sgs-fx {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  pointer-events: none;
+}
+
+.ny-sgs-black,
+.ny-sgs-hit {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+}
+
+.ny-sgs-black { background: #000; }
+.ny-sgs-hit { background: #fff; }
+
+.ny-sgs-fx.is-black .ny-sgs-black { opacity: 0.92; }
+.ny-sgs-fx.is-hit .ny-sgs-hit { opacity: 0.85; }
+
+.ny-sgs-ten {
+  position: absolute;
+  left: 50%;
+  top: 42%;
+  margin: 0;
+  transform: translate(-50%, -50%);
+  font-family: "Orbitron", sans-serif;
+  font-size: clamp(5rem, 22vw, 11rem);
+  line-height: 1;
+  color: #ff2a2a;
+  text-shadow: 0 0 18px #ff2a2a, 0 0 42px #000;
+  opacity: 0;
+}
+
+.ny-sgs-fx.is-ten .ny-sgs-ten { opacity: 1; }
+
+.ny-hero.is-sgs .ny-akuma,
+.ny-hero.is-sgs-finish .ny-akuma,
+.ny-hero.is-sgs-ko .ny-daniel {
+  animation: none;
+}
+
+.ny-hero.is-sgs .ny-akuma {
+  background-image: url("ny2027/akuma-raging-demon.png");
+  background-size: 480px 160px;
+  animation: ny-akuma-demon 0.55s steps(3) 1 forwards;
+}
+
+.ny-hero.is-sgs-finish .ny-akuma {
+  background-image: url("ny2027/akuma-sgs-finish.png");
+  background-size: 320px 160px;
+  background-position: -160px 0;
+}
+
+.ny-hero.is-sgs-ko .ny-daniel {
+  background-image: url("ny2027/digidaniel-ko.png");
+  background-size: 288px 192px;
+  background-position: -192px 0;
+  animation: ny-daniel-ko 0.7s steps(3) 1 forwards;
+}
+
+.ny-secrets {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  background: rgba(5, 2, 12, 0.72);
+}
+
+.ny-secrets[hidden] { display: none; }
+
+.ny-secrets-panel {
+  width: min(34rem, 100%);
+  max-height: calc(100vh - 2rem);
+  overflow: auto;
+  padding: 1.1rem 1.15rem 1.2rem;
+  border: 2px solid #ff3cac;
+  border-radius: 12px;
+  background:
+    linear-gradient(180deg, rgba(255, 60, 172, 0.16), transparent 40%),
+    #12081c;
+  box-shadow: 0 0 0 2px #3cf0ff, 0 0 28px rgba(255, 60, 172, 0.45);
+  color: #f4f0ff;
+  font-family: "Lato", sans-serif;
+}
+
+.ny-secrets-kicker {
+  margin: 0;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  font-family: "Orbitron", sans-serif;
+  font-size: 0.72rem;
+  color: #ffd36a;
+}
+
+.ny-secrets-panel h2 {
+  margin: 0.2rem 0 0.7rem;
+  font-family: "Orbitron", sans-serif;
+  color: #fff;
+  text-shadow: 0 0 12px #ff3cac;
+}
+
+.ny-secrets-panel p,
+.ny-secrets-panel li {
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.ny-secrets-panel ul {
+  margin: 0.3rem 0 0.8rem;
+  padding-left: 1.15rem;
+}
+
+.ny-secrets-panel kbd,
+.ny-secrets-panel code {
+  font-family: "Orbitron", sans-serif;
+  color: #3cf0ff;
+}
+
+.ny-secrets-closehint {
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.ny-secrets-close {
+  appearance: none;
+  border: 0;
+  cursor: pointer;
+  padding: 0.55rem 0.9rem;
+  border-radius: 999px;
+  font-family: "Orbitron", sans-serif;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #1a1020;
+  background: linear-gradient(180deg, #ffe08a, #ffb347);
+}
+
+.ny-daniel-reveal {
+  position: fixed;
+  inset: 0;
+  z-index: 55;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  padding: 1.2rem;
+  background: rgba(5, 2, 12, 0.82);
+  pointer-events: auto;
+}
+
+.ny-daniel-reveal[hidden] { display: none; }
+
+.ny-daniel-intro {
+  margin: 0;
+  pointer-events: none;
+  font-family: "Orbitron", sans-serif;
+  letter-spacing: 0.16em;
+  text-align: center;
+  color: #ffd36a;
+  text-shadow: 0 0 12px rgba(255, 211, 106, 0.7);
+}
+
+.ny-daniel-name {
+  position: relative;
+  z-index: 2;
+  pointer-events: auto;
+  user-select: text;
+  -webkit-user-select: text;
+  appearance: none;
+  border: 0;
+  padding: 0.4rem 0.6rem;
+  background: transparent;
+  cursor: pointer;
+  font-family: "Orbitron", "Lato", sans-serif;
+  font-size: clamp(1.3rem, 5vw, 2.6rem);
+  line-height: 1.3;
+  color: #fff;
+  text-shadow: 0 0 10px #ff3cac, 0 0 22px #3cf0ff;
+}
+
+.ny-daniel-name .ny-shade {
+  opacity: 0;
+  transition: opacity 0.18s steps(2);
+}
+
+.ny-daniel-name .ny-shade.is-on { opacity: 1; }
+
+.ny-daniel-toast {
+  margin: 0;
+  pointer-events: none;
+  font-family: "Orbitron", sans-serif;
+  letter-spacing: 0.18em;
+  color: #1a1020;
+  background: #3cf0ff;
+  padding: 0.35rem 0.7rem;
+  border-radius: 999px;
+}
+
+.ny-daniel-toast[hidden] { display: none; }
+
+.ny-padtest {
+  position: fixed;
+  left: 0.4rem;
+  bottom: 0.4rem;
+  z-index: 60;
+  max-width: min(28rem, calc(100vw - 0.8rem));
+  max-height: 40vh;
+  overflow: auto;
+  margin: 0;
+  padding: 0.45rem 0.55rem;
+  border: 1px solid #3cf0ff;
+  background: rgba(8, 4, 16, 0.88);
+  color: #d8fbff;
+  font: 11px/1.35 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  white-space: pre-wrap;
+  pointer-events: none;
+}
+
+@keyframes ny-daniel-ko {
+  from { background-position: 0 0; }
+  to { background-position: -288px 0; }
+}
+@keyframes ny-daniel-ko-sm {
+  from { background-position: 0 0; }
+  to { background-position: -240px 0; }
+}
+
+@media (max-width: 760px) {
+  .ny-hero.is-sgs .ny-akuma { background-size: 384px 128px; animation-name: ny-akuma-demon-sm; }
+  .ny-hero.is-sgs-finish .ny-akuma { background-size: 256px 128px; background-position: -128px 0; }
+  .ny-hero.is-sgs-ko .ny-daniel { width: 80px; height: 160px; background-size: 240px 160px; background-position: -160px 0; animation-name: ny-daniel-ko-sm; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -525,7 +790,8 @@
   .ny-daniel,
   .ny-gouhadouken,
   .ny-flicker,
-  .ny-storefront img {
+  .ny-storefront img,
+  .ny-fighter-akuma {
     animation: none !important;
     transition: none !important;
     transform: none !important;
@@ -538,5 +804,17 @@
     background-image: url("ny2027/digidaniel.png");
     background-position: 0 0;
     background-size: 480px 960px;
+  }
+  .ny-sgs-hit { display: none; }
+  .ny-hero.is-sgs .ny-akuma,
+  .ny-hero.is-sgs-finish .ny-akuma {
+    background-image: url("ny2027/akuma-sgs-finish.png");
+    background-size: 320px 160px;
+    background-position: -160px 0;
+  }
+  .ny-hero.is-sgs-ko .ny-daniel {
+    background-image: url("ny2027/digidaniel-ko.png");
+    background-size: 288px 192px;
+    background-position: -192px 0;
   }
 }

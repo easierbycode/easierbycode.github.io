@@ -11,6 +11,8 @@ Screenshot slot
 
 Sprites
   akuma-*.png            Gouki/Akuma frames cropped from games/2019/assets/img/game_asset.png
+  akuma-sgs-finish.png   Shun Goku Satsu finish frames, including the 天 pose
+  digidaniel-ko.png      Digi Daniel knocked-down frames from the Digi Story sheet
   digidaniel.png         Digi Daniel sheet copied from shmupX/shmupX.github.io static/digi-story/art/
   digidaniel.json        matching atlas
   digidaniel_anims.json  matching animations

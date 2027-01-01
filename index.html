@@ -118,7 +118,7 @@ body {
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="gamepad.css">
     <link rel="stylesheet" href="c2-bg.css?v=2027-01-01b">
-    <link rel="stylesheet" href="ny2027.css?v=2027-01-01">
+    <link rel="stylesheet" href="ny2027.css?v=2027-01-01d">
 </head>
 
   <body>
@@ -165,8 +165,8 @@ body {
       <canvas class="ny-canvas" aria-hidden="true"></canvas>
       <div class="ny-hero-inner">
         <div class="ny-stage">
-          <figure class="ny-fighter">
-            <div class="ny-akuma" role="img" aria-label="Akuma from Street Fighter, idle stance"></div>
+          <figure class="ny-fighter ny-fighter-akuma">
+            <button type="button" class="ny-akuma" aria-label="Akuma from Street Fighter, idle stance"></button>
             <figcaption>Akuma</figcaption>
           </figure>
           <div class="ny-hero-copy">
@@ -195,7 +195,42 @@ body {
           <figcaption>From Daniel</figcaption>
         </figure>
       </div>
+      <div class="ny-sgs-fx" id="ny-sgs-fx" hidden>
+        <div class="ny-sgs-black" aria-hidden="true"></div>
+        <div class="ny-sgs-hit" aria-hidden="true"></div>
+        <p class="ny-sgs-ten" aria-hidden="true">天</p>
+      </div>
     </section>
+
+    <div class="ny-secrets" id="ny-secrets" hidden>
+      <div class="ny-secrets-panel" role="dialog" aria-modal="true" aria-labelledby="ny-secrets-title">
+        <p class="ny-secrets-kicker">Hidden menu</p>
+        <h2 id="ny-secrets-title">Secrets</h2>
+        <p>Raging Demon, Shun Goku Satsu, on Digi Daniel:</p>
+        <ul>
+          <li>Tap or click Akuma in the hero.</li>
+          <li>Touch the bottom-left and top-right corners of the screen at the same time.</li>
+          <li>Keyboard fallback: press <kbd>R</kbd>.</li>
+          <li>Gamepad: hold Select and press Down. Works with a Stadia controller and a generic USB SNES-style pad in Chrome on Android.</li>
+        </ul>
+        <p>Open this panel:</p>
+        <ul>
+          <li>Konami code: Up Up Down Down Left Right Left Right B A. Keyboard arrows plus B and A. Gamepad D-pad plus B and A. Touch: swipe that pattern, then tap the right half, then the left half.</li>
+          <li>Keyboard: the <kbd>`</kbd> / <kbd>~</kbd> key, with or without Shift, Ctrl, Alt, or Meta. Press it again to close.</li>
+          <li>Gamepad: click the left stick (L3).</li>
+        </ul>
+        <p>Daniel name reveal: type <kbd>D</kbd> <kbd>A</kbd> <kbd>N</kbd> <kbd>I</kbd> <kbd>E</kbd> <kbd>L</kbd>. Tap the ASCII name to copy it. Tap outside or press Esc to close.</p>
+        <p>Controller check: add <code>?padtest=1</code> to the homepage URL to see live button indices and axes.</p>
+        <p class="ny-secrets-closehint">Close with Esc, B, the ` key, L3, or a tap outside this panel.</p>
+        <button type="button" class="ny-secrets-close" id="ny-secrets-close">Close</button>
+      </div>
+    </div>
+
+    <div class="ny-daniel-reveal" id="ny-daniel-reveal" hidden>
+      <p class="ny-daniel-intro" id="ny-daniel-intro">HERE COMES A NEW CHALLENGER</p>
+      <button type="button" class="ny-daniel-name" id="ny-daniel-name" aria-label="Copy Daniel's ASCII name"></button>
+      <p class="ny-daniel-toast" id="ny-daniel-toast" hidden>COPIED!</p>
+    </div>
 
     <section class="ny-store" id="coming-2027" aria-labelledby="ny-store-title">
       <div class="ny-store-inner">
@@ -207,8 +242,8 @@ body {
         <div class="ny-storefront">
           <canvas class="ny-canvas ny-store-canvas" aria-hidden="true"></canvas>
           <picture>
-            <source srcset="ny2027/storefront-bad-gameworx.webp" type="image/webp">
-            <img src="ny2027/storefront-bad-gameworx.jpg" width="1280" height="720" alt="Concept neon storefront at 128 W Main St, Mesa, with signs for B.A.D. Johnson GameworX, Code Monkey Games, Dream Weaver Studios, AZ Upgrade Solutions, and SHMUPX beta January 2027.">
+            <source srcset="ny2027/storefront-bad-gameworx.webp?v=2027-01-01c" type="image/webp">
+            <img src="ny2027/storefront-bad-gameworx.jpg?v=2027-01-01c" width="1280" height="720" alt="Concept neon storefront at 128 W Main St, Mesa, with signs for B.A.D. Johnson GameworX, Brooke And Daniel, Code Monkey Games, Dream Weaver Studios, AZ Upgrade Solutions, and SHMUPX beta January 2027.">
           </picture>
           <div class="ny-flicker" aria-hidden="true"></div>
           <a class="ny-hotspot ny-hot-cmg" href="https://codemonkey.games/"><span>Code Monkey Games</span></a>
@@ -2116,7 +2151,7 @@ return Tether;
 
     <script src="./script.js"></script>
     <script src="./c2-bg.js?v=2027-01-01"></script>
-    <script src="./ny2027.js?v=2027-01-01"></script>
+    <script src="./ny2027.js?v=2027-01-01d"></script>
     <script>
     // Keep cm-logo pixel-perfect: each art pixel is a whole number of device
     // pixels (largest that keeps it within the 26px line), and its top-left
