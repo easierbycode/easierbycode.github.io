@@ -8,6 +8,11 @@
 // Phones held upright get the vertical Short's cut; wider screens the 16:9 one.
 // When C2 ends, the Midas demo (the 2002 word cloud) plays, then C2 again,
 // round and round.
+// While C2 plays, html[data-c2-beat] flips between "a" and "b" on every beat
+// (and html[data-c2-bar] is set on the first beat of each bar), so c2-bg.css
+// can pulse the tiles and flash a neon glow in time with the music. The video
+// is muted, so the beat comes from the track's tempo (121.6 BPM, measured from
+// C2.mp3) and the video's own clock, not from live audio.
 (function () {
   var wrap = document.getElementById('c2-bg');
   if (!wrap) return;
@@ -25,6 +30,12 @@
     }
   ];
   var track = 0;
+
+  // C2's beat grid: seconds per beat, and where the first beat falls in each
+  // cut (measured from C2.mp3 for the 16:9 cut, which starts with the song,
+  // and from the Short's picture cuts for the vertical one).
+  var SEC_PER_BEAT = 60 / 121.6;
+  var BEAT_START = { wide: 0.35, tall: 0.26 };
 
   var reduce = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
   var tallQuery = window.matchMedia ? window.matchMedia('(orientation: portrait) and (max-aspect-ratio: 4/5)') : null;
@@ -72,6 +83,36 @@
     root.classList.toggle('c2-bg-on', on);
     if (on) play(); else video.pause();
   }
+
+  // ---- Beat ----
+  var beatFrame = 0;
+  var lastBeat = -1;
+  function clearBeat() {
+    lastBeat = -1;
+    root.removeAttribute('data-c2-beat');
+    root.removeAttribute('data-c2-bar');
+  }
+  function beatTick() {
+    beatFrame = 0;
+    if (video.paused || video.ended || track !== 0 || stillOnly()) { clearBeat(); return; }
+    var t = video.currentTime - BEAT_START[shape];
+    var n = t < 0 ? -1 : Math.floor(t / SEC_PER_BEAT);
+    if (n !== lastBeat) {
+      if (n >= 0) {
+        root.setAttribute('data-c2-beat', n % 2 ? 'b' : 'a');
+        if (n % 4 === 0) root.setAttribute('data-c2-bar', '');
+        else root.removeAttribute('data-c2-bar');
+      }
+      lastBeat = n;
+    }
+    beatFrame = requestAnimationFrame(beatTick);
+  }
+  function startBeat() {
+    if (!beatFrame && window.requestAnimationFrame) beatFrame = requestAnimationFrame(beatTick);
+  }
+  video.addEventListener('playing', startBeat);
+  video.addEventListener('seeked', function () { lastBeat = -1; });
+  video.addEventListener('pause', clearBeat);
 
   function update() {
     show(!gameOpen());

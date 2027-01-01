@@ -17,12 +17,32 @@
   object-fit: cover;
   display: block;
 }
-/* Dim the video so the page's words stay easy to read. */
+/* Brighten the video so the C2 fighters and the C2 / TEAM SLEEP lettering
+   read from across the room. The words on top get their own local shade
+   (text halos and a soft band behind the headline) instead of the whole
+   video being dimmed. */
+#c2-bg video {
+  filter: brightness(1.35) contrast(1.12) saturate(1.35);
+}
+/* Light shade only at the very top (behind the headline) and a touch at the
+   bottom; the middle of the video stays clear. */
 #c2-bg::after {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, rgba(11, 7, 22, 0.55) 0%, rgba(11, 7, 22, 0.4) 45%, rgba(11, 7, 22, 0.65) 100%);
+  background: linear-gradient(180deg, rgba(11, 7, 22, 0.5) 0%, rgba(11, 7, 22, 0.12) 22%, rgba(11, 7, 22, 0) 40%, rgba(11, 7, 22, 0) 80%, rgba(11, 7, 22, 0.25) 100%);
+}
+/* Beat flash: a neon glow that kicks on each beat of C2 (c2-bg.js sets
+   html[data-c2-beat] in time with the video). */
+#c2-bg::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  opacity: 0;
+  background:
+    radial-gradient(60% 50% at 20% 45%, rgba(255, 40, 120, 0.55), transparent 70%),
+    radial-gradient(60% 50% at 80% 45%, rgba(0, 220, 255, 0.45), transparent 70%);
 }
 html.c2-bg-on #c2-bg {
   opacity: 1;
@@ -37,19 +57,23 @@ html.c2-bg-on body {
 html.c2-bg-on .blog-header h1,
 html.c2-bg-on .placeholders h4 {
   color: #fff;
-  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.9);
+  text-shadow: 0 0 2px #000, 0 0 10px rgba(0, 0, 0, 0.95), 0 2px 14px rgba(0, 0, 0, 0.9);
+}
+/* A soft dark band behind the headline only. */
+html.c2-bg-on .blog-header {
+  background: linear-gradient(180deg, rgba(11, 7, 22, 0.55), rgba(11, 7, 22, 0.35) 70%, rgba(11, 7, 22, 0));
 }
 html.c2-bg-on .blog-description {
-  color: rgba(255, 255, 255, 0.88);
-  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.9);
+  color: rgba(255, 255, 255, 0.92);
+  text-shadow: 0 0 2px #000, 0 1px 8px rgba(0, 0, 0, 0.95);
 }
 html.c2-bg-on .placeholders .text-muted {
-  color: rgba(255, 255, 255, 0.78) !important;
-  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9);
+  color: rgba(255, 255, 255, 0.85) !important;
+  text-shadow: 0 0 2px #000, 0 1px 8px rgba(0, 0, 0, 0.95);
 }
 html.c2-bg-on .section-header {
-  color: rgba(255, 255, 255, 0.75);
-  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9);
+  color: rgba(255, 255, 255, 0.85);
+  text-shadow: 0 0 2px #000, 0 1px 8px rgba(0, 0, 0, 0.95);
 }
 html.c2-bg-on .section-header span:after,
 html.c2-bg-on .section-header span:before {
@@ -57,4 +81,84 @@ html.c2-bg-on .section-header span:before {
 }
 html.c2-bg-on .placeholder img {
   box-shadow: 0 4px 14px rgba(0, 0, 0, 0.6);
+}
+
+/* ---- Motion ----
+   Headline and tiles slide in when the page opens; tiles lift and glow on
+   hover; on each beat of C2 the tiles bump and the neon glow flashes.
+   The beat bump uses `scale`, the hover uses `translate`, so the two add up
+   instead of fighting. Nothing here keeps a transform on the tile itself,
+   so script.js's camera shake still works. */
+@keyframes c2-rise {
+  from { opacity: 0; transform: translateY(24px) scale(0.96); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes c2-fade-down {
+  from { opacity: 0; transform: translateY(-12px); }
+  to   { opacity: 1; transform: none; }
+}
+.blog-header .container { animation: c2-fade-down 0.7s ease-out backwards; }
+.section-header { animation: c2-fade-down 0.7s 0.25s ease-out backwards; }
+.placeholders .placeholder { animation: c2-rise 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) backwards; }
+.placeholders .placeholder:nth-child(1) { animation-delay: 0.30s; }
+.placeholders .placeholder:nth-child(2) { animation-delay: 0.38s; }
+.placeholders .placeholder:nth-child(3) { animation-delay: 0.46s; }
+.placeholders .placeholder:nth-child(4) { animation-delay: 0.54s; }
+.placeholders .placeholder:nth-child(5) { animation-delay: 0.62s; }
+.placeholders .placeholder:nth-child(6) { animation-delay: 0.70s; }
+.placeholders .placeholder:nth-child(7) { animation-delay: 0.78s; }
+.placeholders .placeholder:nth-child(8) { animation-delay: 0.86s; }
+.placeholders .placeholder:nth-child(n+9) { animation-delay: 0.94s; }
+
+.placeholder img {
+  transition: translate 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease;
+}
+.placeholder:hover img,
+.placeholder:focus-within img {
+  translate: 0 -6px;
+  filter: brightness(1.08);
+}
+html.c2-bg-on .placeholder:hover img,
+html.c2-bg-on .placeholder:focus-within img {
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.85), 0 0 22px 6px rgba(255, 40, 120, 0.7), 0 0 44px 10px rgba(0, 220, 255, 0.35);
+}
+.placeholder h4 { transition: letter-spacing 0.25s ease; }
+.placeholder:hover h4 { letter-spacing: 0.04em; }
+
+/* Beat pulse. Two identical keyframes so switching between them restarts it. */
+@keyframes c2-beat-a { 0% { scale: 1.045; } 100% { scale: 1; } }
+@keyframes c2-beat-b { 0% { scale: 1.045; } 100% { scale: 1; } }
+@keyframes c2-flash-a { 0% { opacity: 0.35; } 100% { opacity: 0; } }
+@keyframes c2-flash-b { 0% { opacity: 0.35; } 100% { opacity: 0; } }
+@keyframes c2-bar-a { 0% { opacity: 0.6; } 100% { opacity: 0; } }
+@keyframes c2-bar-b { 0% { opacity: 0.6; } 100% { opacity: 0; } }
+@keyframes c2-glow-a { 0% { text-shadow: 0 0 2px #000, 0 0 10px rgba(0,0,0,0.95), 0 0 18px rgba(255, 40, 120, 0.9); } 100% { text-shadow: 0 0 2px #000, 0 0 10px rgba(0,0,0,0.95), 0 2px 14px rgba(0,0,0,0.9); } }
+@keyframes c2-glow-b { 0% { text-shadow: 0 0 2px #000, 0 0 10px rgba(0,0,0,0.95), 0 0 18px rgba(0, 220, 255, 0.9); } 100% { text-shadow: 0 0 2px #000, 0 0 10px rgba(0,0,0,0.95), 0 2px 14px rgba(0,0,0,0.9); } }
+html.c2-bg-on[data-c2-beat="a"] .placeholder img { animation: c2-beat-a 0.42s ease-out; }
+html.c2-bg-on[data-c2-beat="b"] .placeholder img { animation: c2-beat-b 0.42s ease-out; }
+html.c2-bg-on[data-c2-beat="a"] #c2-bg::before { animation: c2-flash-a 0.45s ease-out; }
+html.c2-bg-on[data-c2-beat="b"] #c2-bg::before { animation: c2-flash-b 0.45s ease-out; }
+/* The first beat of each bar hits harder and lights up the headline. */
+html.c2-bg-on[data-c2-bar][data-c2-beat="a"] #c2-bg::before { animation-name: c2-bar-a; }
+html.c2-bg-on[data-c2-bar][data-c2-beat="b"] #c2-bg::before { animation-name: c2-bar-b; }
+html.c2-bg-on[data-c2-bar][data-c2-beat="a"] .blog-header h1 { animation: c2-glow-a 0.5s ease-out; }
+html.c2-bg-on[data-c2-bar][data-c2-beat="b"] .blog-header h1 { animation: c2-glow-b 0.5s ease-out; }
+
+@media (prefers-reduced-motion: reduce) {
+  .blog-header .container,
+  .blog-header h1,
+  .section-header,
+  .placeholders .placeholder,
+  .placeholder img,
+  #c2-bg::before {
+    animation: none !important;
+  }
+  .placeholder img,
+  .placeholder h4 {
+    transition: none;
+  }
+  .placeholder:hover img,
+  .placeholder:focus-within img {
+    translate: none;
+  }
 }
