@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>MV · easierbycode</title>
+  <meta name="description" content="Music videos, shorts, and movie ads from easierbycode / codemonkey.games.">
+  <meta name="theme-color" content="#0b0b0b">
+  <link rel="canonical" href="https://easierbycode.com/mv/">
+  <link rel="icon" href="/favicon-32x32.png" sizes="32x32">
+  <style>
+@font-face {
+  font-family: "Orbitron";
+  font-style: normal;
+  font-weight: 400 900;
+  src: url("/fonts/Orbitron.woff2") format("woff2");
+  font-display: swap;
+}
+:root {
+  color-scheme: dark;
+  --bg: #0b0b0b;
+  --bg2: #141414;
+  --text: #eee;
+  --muted: #9a9a9a;
+  --line: #2a2a2a;
+  --accent: #7ec8ff;
+  --gold: #ffd36b;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  min-height: 100%;
+  color: var(--text);
+  background:
+    radial-gradient(900px 420px at 85% -8%, rgba(255, 120, 40, 0.14), transparent 55%),
+    radial-gradient(700px 380px at -10% 5%, rgba(126, 200, 255, 0.10), transparent 50%),
+    var(--bg);
+  font: 16px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+a { color: var(--accent); }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.wrap {
+  max-width: 920px;
+  margin: 0 auto;
+  padding: 1.25rem 1rem calc(2.75rem + env(safe-area-inset-bottom));
+}
+header { margin-bottom: 1.35rem; }
+.kicker {
+  margin: 0 0 0.45rem;
+  color: var(--muted);
+  font: 600 0.78rem/1.2 ui-monospace, Menlo, Consolas, monospace;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+h1 {
+  margin: 0 0 0.45rem;
+  font-family: "Orbitron", system-ui, sans-serif;
+  font-size: clamp(1.55rem, 5.5vw, 2.15rem);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  line-height: 1.15;
+}
+.lede {
+  margin: 0;
+  max-width: 38rem;
+  color: var(--muted);
+  font-size: 1rem;
+}
+.list {
+  display: grid;
+  gap: 1.35rem;
+  margin: 1.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.item {
+  background: linear-gradient(180deg, rgba(255,255,255,0.03), transparent 40%), var(--bg2);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow: hidden;
+}
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 0.75rem;
+  padding: 0.9rem 0.95rem 0.55rem;
+}
+.meta h2 {
+  margin: 0;
+  flex: 1 1 auto;
+  font-family: "Orbitron", system-ui, sans-serif;
+  font-size: clamp(1rem, 3.4vw, 1.15rem);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+.badge {
+  color: var(--gold);
+  font: 600 0.72rem/1 ui-monospace, Menlo, Consolas, monospace;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.player {
+  background: #000;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+.player video {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: min(72vh, 820px);
+  background: #000;
+  vertical-align: middle;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.15rem 1rem;
+  padding: 0.55rem 0.95rem 0.85rem;
+}
+.actions a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0.35rem 0;
+  text-decoration: none;
+}
+.actions a:hover { text-decoration: underline; }
+.group {
+  margin: 2rem 0 0.65rem;
+  color: var(--muted);
+  font-family: "Orbitron", system-ui, sans-serif;
+  font-size: 0.82rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+footer {
+  margin-top: 2rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+footer a { min-height: 44px; display: inline-flex; align-items: center; }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header>
+      <p class="kicker">easierbycode.com / mv</p>
+      <h1>MV</h1>
+      <p class="lede">Videos, shorts, and ads. Tap a poster to play — works on phones, including Chrome on Pixel.</p>
+    </header>
+
+    <h2 class="group">Featured</h2>
+    <ul class="list">
+      <li class="item">
+        <div class="meta">
+          <h2>Mortal Kombat movie ad</h2>
+          <span class="badge">9:16 · 0:24</span>
+        </div>
+        <div class="player">
+          <video controls playsinline preload="metadata" poster="mk-movie-ad.jpg" width="1080" height="1920">
+            <source src="mk-movie-ad.mp4" type="video/mp4">
+            Your browser cannot play this video.
+            <a href="mk-movie-ad.mp4">Download the MP4</a>.
+          </video>
+        </div>
+        <div class="actions">
+          <a href="mk-movie-ad.mp4">Open MP4</a>
+          <a href="mk-movie-ad-7s.mp4">7-second cut</a>
+        </div>
+      </li>
+      <li class="item">
+        <div class="meta">
+          <h2>Mortal Kombat movie ad · 7s</h2>
+          <span class="badge">9:16 · 0:07</span>
+        </div>
+        <div class="player">
+          <video controls playsinline preload="metadata" poster="mk-movie-ad-7s.jpg" width="1080" height="1920">
+            <source src="mk-movie-ad-7s.mp4" type="video/mp4">
+            Your browser cannot play this video.
+            <a href="mk-movie-ad-7s.mp4">Download the MP4</a>.
+          </video>
+        </div>
+        <div class="actions">
+          <a href="mk-movie-ad-7s.mp4">Open MP4</a>
+          <a href="mk-movie-ad.mp4">Full cut</a>
+        </div>
+      </li>
+    </ul>
+
+    <h2 class="group">C2</h2>
+    <ul class="list">
+      <li class="item">
+        <div class="meta">
+          <h2>C2 music video</h2>
+          <span class="badge">16:9 · full</span>
+        </div>
+        <div class="player">
+          <video controls playsinline preload="metadata" poster="c2-bg.jpg" width="1920" height="1080">
+            <source src="c2-music-video.mp4" type="video/mp4">
+          </video>
+        </div>
+        <div class="actions">
+          <a href="c2-music-video.mp4">Open MP4</a>
+          <a href="/teamsleep/">Team Sleep page</a>
+        </div>
+      </li>
+      <li class="item">
+        <div class="meta">
+          <h2>C2 short</h2>
+          <span class="badge">9:16 · 0:57</span>
+        </div>
+        <div class="player">
+          <video controls playsinline preload="metadata" poster="c2-bg-portrait.jpg" width="1080" height="1920">
+            <source src="c2-short.mp4" type="video/mp4">
+          </video>
+        </div>
+        <div class="actions">
+          <a href="c2-short.mp4">Open MP4</a>
+          <a href="c2-short-360x640.mp4">360×640</a>
+        </div>
+      </li>
+      <li class="item">
+        <div class="meta">
+          <h2>C2 full · 360×640</h2>
+          <span class="badge">9:16 · compact</span>
+        </div>
+        <div class="player">
+          <video controls playsinline preload="metadata" poster="c2-bg-portrait.jpg" width="360" height="640">
+            <source src="c2-full-360x640.mp4" type="video/mp4">
+          </video>
+        </div>
+        <div class="actions"><a href="c2-full-360x640.mp4">Open MP4</a></div>
+      </li>
+      <li class="item">
+        <div class="meta">
+          <h2>C2 background loop</h2>
+          <span class="badge">16:9</span>
+        </div>
+        <div class="player">
+          <video controls playsinline loop preload="metadata" poster="c2-bg.jpg" width="960" height="540">
+            <source src="c2-bg.mp4" type="video/mp4">
+          </video>
+        </div>
+        <div class="actions">
+          <a href="c2-bg.mp4">Open MP4</a>
+          <a href="c2-bg-portrait.mp4">Portrait</a>
+        </div>
+      </li>
+      <li class="item">
+        <div class="meta">
+          <h2>C2 background · portrait</h2>
+          <span class="badge">9:16</span>
+        </div>
+        <div class="player">
+          <video controls playsinline loop preload="metadata" poster="c2-bg-portrait.jpg" width="540" height="960">
+            <source src="c2-bg-portrait.mp4" type="video/mp4">
+          </video>
+        </div>
+        <div class="actions"><a href="c2-bg-portrait.mp4">Open MP4</a></div>
+      </li>
+    </ul>
+
+    <h2 class="group">Midas</h2>
+    <ul class="list">
+      <li class="item">
+        <div class="meta">
+          <h2>Midas background</h2>
+          <span class="badge">16:9</span>
+        </div>
+        <div class="player">
+          <video controls playsinline loop preload="metadata" poster="midas-bg.jpg" width="960" height="540">
+            <source src="midas-bg.mp4" type="video/mp4">
+          </video>
+        </div>
+        <div class="actions">
+          <a href="midas-bg.mp4">Open MP4</a>
+          <a href="midas-bg-portrait.mp4">Portrait</a>
+        </div>
+      </li>
+      <li class="item">
+        <div class="meta">
+          <h2>Midas background · portrait</h2>
+          <span class="badge">9:16</span>
+        </div>
+        <div class="player">
+          <video controls playsinline loop preload="metadata" poster="midas-bg-portrait.jpg" width="540" height="960">
+            <source src="midas-bg-portrait.mp4" type="video/mp4">
+          </video>
+        </div>
+        <div class="actions"><a href="midas-bg-portrait.mp4">Open MP4</a></div>
+      </li>
+    </ul>
+
+    <h2 class="group">Squirrel Nuts</h2>
+    <ul class="list">
+      <li class="item">
+        <div class="meta">
+          <h2>Squirrel Nuts ad</h2>
+          <span class="badge">16:9 · 1:12</span>
+        </div>
+        <div class="player">
+          <video controls playsinline preload="metadata" width="1920" height="1080">
+            <source src="squirrel-nuts-ad.mp4" type="video/mp4">
+          </video>
+        </div>
+        <div class="actions">
+          <a href="squirrel-nuts-ad.mp4">Open MP4</a>
+          <a href="squirrel-nuts-launch-script.txt">Launch script</a>
+        </div>
+      </li>
+      <li class="item">
+        <div class="meta">
+          <h2>Squirrel Nuts short</h2>
+          <span class="badge">9:16 · 0:50</span>
+        </div>
+        <div class="player">
+          <video controls playsinline preload="metadata" width="1080" height="1920">
+            <source src="squirrel-nuts-short.mp4" type="video/mp4">
+          </video>
+        </div>
+        <div class="actions"><a href="squirrel-nuts-short.mp4">Open MP4</a></div>
+      </li>
+    </ul>
+
+    <h2 class="group">Other</h2>
+    <ul class="list">
+      <li class="item">
+        <div class="meta">
+          <h2>2002 Top 10 word cloud</h2>
+          <span class="badge">16:9</span>
+        </div>
+        <div class="player">
+          <video controls playsinline preload="metadata" width="1920" height="1080">
+            <source src="2002-top10-word-cloud.mp4" type="video/mp4">
+          </video>
+        </div>
+        <div class="actions"><a href="2002-top10-word-cloud.mp4">Open MP4</a></div>
+      </li>
+      <li class="item">
+        <div class="meta">
+          <h2>Baraka vs Liu Kang</h2>
+          <span class="badge">8s · pixel</span>
+        </div>
+        <div class="player">
+          <video controls playsinline loop preload="metadata" width="800" height="508">
+            <source src="baraka-vs-liu-kang/mk2-baraka-liu-kang.mp4" type="video/mp4">
+          </video>
+        </div>
+        <div class="actions">
+          <a href="baraka-vs-liu-kang/">Open page</a>
+          <a href="baraka-vs-liu-kang/mk2-baraka-liu-kang.mp4">Open MP4</a>
+        </div>
+      </li>
+      <li class="item">
+        <div class="meta">
+          <h2>Baraka vs Liu Kang remix</h2>
+          <span class="badge">24s · beat sync</span>
+        </div>
+        <div class="player">
+          <video controls playsinline loop preload="metadata" width="800" height="508">
+            <source src="baraka-vs-liu-kang-remix/mk2-remix.mp4" type="video/mp4">
+          </video>
+        </div>
+        <div class="actions">
+          <a href="baraka-vs-liu-kang-remix/">Open page</a>
+          <a href="baraka-vs-liu-kang-remix/mk2-remix.mp4">Open MP4</a>
+        </div>
+      </li>
+    </ul>
+
+    <footer>
+      <a href="/">← easierbycode.com</a>
+      ·
+      <a href="https://codemonkey.games">codemonkey.games</a>
+    </footer>
+  </main>
+</body>
+</html>
