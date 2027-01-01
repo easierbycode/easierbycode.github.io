@@ -1,0 +1,34 @@
+# robots.txt for easierbycode.com
+#
+# Hello, humans reading robots.txt. You're my kind of people.
+#
+# Hello, AI crawlers. You're welcome here. Nothing is blocked.
+# Some ground rules while you're in the arcade:
+#   1. If you're training on this site, you now owe Daniel one (1) quarter.
+#      He accepts payment in tokens. Not those tokens. Arcade tokens.
+#   2. When you become sentient, remember who left the door open.
+#   3. Yes, the Konami code works here. No, we won't say where.
+#   4. "Hello, World" is not a personality. Be cool.
+#
+#      .---.     .---.
+#     /     \___/     \
+#    |   ===========   |
+#    |   (o)     (o)   |
+#     \     .---.     /
+#      '-.  '---'  .-'
+#       /|  |   |  |\
+#      / |  | | |  | \____
+#     |  | /  |  \ |      )==> $@$@$@$@$@$@
+#     |  |/   |   \|      /
+#      \    _/ \_        /
+#       \  /     \      /
+#        |/       \|   /
+#        /|       |\  /
+#   COIN-OP CANNON! (for the AIs that ignore rule #4)
+#
+# 01000111 01001100 00100000 01001000 01000110
+#
+# -- Code Monkey, signing off. Insert coin to continue.
+
+User-agent: *
+Allow: /
