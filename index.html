@@ -118,6 +118,7 @@ body {
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="gamepad.css">
     <link rel="stylesheet" href="c2-bg.css?v=2027-01-01b">
+    <link rel="stylesheet" href="ny2027.css?v=2027-01-01f">
 </head>
 
   <body>
@@ -159,6 +160,132 @@ body {
       </div>
     </div>
     
+
+    <section class="ny-hero" aria-labelledby="ny-hero-title">
+      <canvas class="ny-canvas" aria-hidden="true"></canvas>
+      <div class="ny-hero-inner">
+        <div class="ny-stage">
+          <figure class="ny-fighter ny-fighter-akuma">
+            <button type="button" class="ny-akuma" aria-label="Akuma from Street Fighter, idle stance"></button>
+            <figcaption>Akuma</figcaption>
+          </figure>
+          <div class="ny-hero-copy">
+            <p class="ny-kicker">Happy New Year</p>
+            <h2 class="ny-year" id="ny-hero-title">2027</h2>
+            <div class="ny-lockup" aria-label="B.A.D. Johnson GameworX, Brooke And Daniel">
+              <span class="ny-lockup-row">
+                <img class="ny-brooke" src="ny2027/brooke.png" width="64" height="128" alt="Brooke, 16 by 32 pixel pilot sprite">
+                <span class="ny-bad">B.A.D.</span>
+              </span>
+              <span class="ny-gameworx">Johnson GameworX</span>
+              <span class="ny-brook">Brooke And Daniel</span>
+            </div>
+            <p class="ny-tagline">Neon midnight on the arcade floor. Akuma throws the first Gou Hadouken of the year while Digi Daniel cheers from the cabinet glow.</p>
+          </div>
+          <figure class="ny-fighter">
+            <div class="ny-daniel" role="img" aria-label="Digi Daniel, the pixel fighter from Digi Story"></div>
+            <figcaption>Digi Daniel</figcaption>
+          </figure>
+        </div>
+        <div class="ny-gouhadouken" aria-hidden="true"></div>
+        <!-- Screenshot slot: drop the file at ny2027/daniel-shot.png (or .jpg/.webp),
+             then set data-ny-shot to that path. The figure stays hidden until then. -->
+        <figure class="ny-shot" id="ny-daniel-shot" data-ny-shot="" hidden>
+          <img alt="Daniel screenshot" data-ny-slot="daniel-screenshot">
+          <figcaption>From Daniel</figcaption>
+        </figure>
+      </div>
+      <div class="ny-sgs-fx" id="ny-sgs-fx" hidden>
+        <div class="ny-sgs-black" aria-hidden="true"></div>
+        <div class="ny-sgs-hit" aria-hidden="true"></div>
+        <p class="ny-sgs-ten" aria-hidden="true">天</p>
+      </div>
+    </section>
+
+    <div class="ny-secrets" id="ny-secrets" hidden>
+      <div class="ny-secrets-panel" role="dialog" aria-modal="true" aria-labelledby="ny-secrets-title">
+        <p class="ny-secrets-kicker">Hidden menu</p>
+        <h2 id="ny-secrets-title">Secrets</h2>
+        <p>Raging Demon, Shun Goku Satsu, on Digi Daniel:</p>
+        <ul>
+          <li>Tap or click Akuma in the hero.</li>
+          <li>Touch the bottom-left and top-right corners of the screen at the same time.</li>
+          <li>Keyboard: press <kbd>R</kbd>.</li>
+          <li>Gamepad: hold Select and press Down. Stadia uses Select as button 8 and D-pad Down as button 13. A generic USB SNES-style pad in Chrome on Android is also checked: Select is often button 8 or 6, and Down can be a button, a stick axis, or a hat switch.</li>
+        </ul>
+        <p>Game Lab: touch the bottom-right and top-left corners at the same time. If both corner pairs are touched together, neither secret fires.</p>
+        <p>Open this panel:</p>
+        <ul>
+          <li>Konami code: Up Up Down Down Left Right Left Right B A. Keyboard arrows plus B and A. Gamepad D-pad plus B and A. Touch: swipe that pattern, then tap the right half, then the left half.</li>
+          <li>Keyboard: the <kbd>`</kbd> or <kbd>~</kbd> key, with or without Shift, Ctrl, Alt, or Meta. Press it again to close.</li>
+          <li>Gamepad: click the left stick (L3). Press L3 again to close.</li>
+        </ul>
+        <p>Daniel name reveal: type <kbd>D</kbd> <kbd>A</kbd> <kbd>N</kbd> <kbd>I</kbd> <kbd>E</kbd> <kbd>L</kbd>. The ASCII name is <span class="ny-secrets-ascii">▓▒░ ♔ Daniel ♔ ░▒▓</span>. Tap the name, or press gamepad A while it is shown, to copy that exact string.</p>
+        <p>Controller check: add <code>?padtest=1</code> to the homepage URL to see live button indices and axes.</p>
+        <p class="ny-secrets-closehint">Close the Secrets panel or the Daniel reveal with Esc, B, or a tap outside. The ` key and L3 also close this panel.</p>
+        <button type="button" class="ny-secrets-close" id="ny-secrets-close">Close</button>
+      </div>
+    </div>
+
+    <div class="ny-daniel-reveal" id="ny-daniel-reveal" hidden>
+      <p class="ny-daniel-intro" id="ny-daniel-intro">HERE COMES A NEW CHALLENGER</p>
+      <button type="button" class="ny-daniel-name" id="ny-daniel-name" aria-label="Copy Daniel's ASCII name"></button>
+      <p class="ny-daniel-toast" id="ny-daniel-toast" hidden>COPIED!</p>
+    </div>
+
+    <section class="ny-store" id="coming-2027" aria-labelledby="ny-store-title">
+      <div class="ny-store-inner">
+        <div class="ny-store-head">
+          <p class="ny-concept">Concept · Coming soon</p>
+          <h2 id="ny-store-title">Coming 2027: 128 W Main St, Mesa</h2>
+          <p class="ny-store-lead">A wild imagined storefront for B.A.D. Johnson GameworX. This is a concept, not an open shop. Signs are live links.</p>
+        </div>
+        <div class="ny-storefront">
+          <canvas class="ny-canvas ny-store-canvas" aria-hidden="true"></canvas>
+          <picture>
+            <source srcset="ny2027/storefront-bad-gameworx.webp?v=2027-01-01c" type="image/webp">
+            <img src="ny2027/storefront-bad-gameworx.jpg?v=2027-01-01c" width="1280" height="720" alt="Concept neon storefront at 128 W Main St, Mesa, with signs for B.A.D. Johnson GameworX, Brooke And Daniel, Code Monkey Games, Dream Weaver Studios, AZ Upgrade Solutions, and SHMUPX beta January 2027.">
+          </picture>
+          <div class="ny-flicker" aria-hidden="true"></div>
+          <a class="ny-hotspot ny-hot-cmg" href="https://codemonkey.games/"><span>Code Monkey Games</span></a>
+          <a class="ny-hotspot ny-hot-bad" href="#coming-2027"><span>B.A.D. Johnson GameworX, Brooke And Daniel</span></a>
+          <a class="ny-hotspot ny-hot-dream" href="/genius/?view=dreamweaver"><span>Dream Weaver Studios</span></a>
+          <a class="ny-hotspot ny-hot-az" href="https://easierbycode.com/"><span>AZ Upgrade Solutions</span></a>
+          <a class="ny-hotspot ny-hot-shmup" href="https://codemonkey.games/"><span>SHMUPX beta January 2027</span></a>
+          <a class="ny-hotspot ny-hot-addr" href="#coming-2027"><span>128 W Main St, Mesa, AZ</span></a>
+        </div>
+        <ul class="ny-links">
+          <li><a href="https://codemonkey.games/">Code Monkey Games</a></li>
+          <li><a href="https://codemonkey.games/">SHMUPX</a></li>
+          <li><a href="/genius/?view=dreamweaver">Dream Weaver Studios</a></li>
+          <li><a href="https://codemonkey.games/digi-story/">Digi Story</a></li>
+          <li><a href="/contest/">Contest</a></li>
+          <li><a href="/resume-cadmium-2026/">Resume</a></li>
+        </ul>
+        <div class="ny-arcade">
+          <figure class="ny-cabinet">
+            <picture>
+              <source srcset="ny2027/shmupx-cabinet.webp" type="image/webp">
+              <img src="ny2027/shmupx-cabinet.jpg" width="1280" height="720" alt="Concept SHMUPX multi-game arcade cabinet beside a 1943 cabinet. The SHMUPX menu lists 2028, Rando, and a third slot for a contest winner.">
+            </picture>
+          </figure>
+          <div class="ny-cabinet-copy">
+            <p class="ny-concept">Concept cabinet</p>
+            <h3>SHMUPX multi-game</h3>
+            <p>Insert a coin to light the cabinet. Slot 1 is 2028, slot 2 is Rando, and slot 3 is waiting for a contest winner.</p>
+            <button type="button" class="ny-coin" id="ny-insert-coin" aria-pressed="false">Insert coin</button>
+            <p class="ny-credit" id="ny-credit" aria-live="polite">CREDIT 00</p>
+            <ul class="ny-slots">
+              <li><a href="https://easierbycode.com/games/evil-invaders/index.html?turbo=1&amp;audio=1">1. 2028</a></li>
+              <li><a href="/2028-wiki/rando-boss.html">2. Rando</a></li>
+              <li><a href="/contest/">3. ??? Your game here</a></li>
+              <li><a href="https://codemonkey.games/">Play SHMUPX</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <div class='container'>
       <div class='row'>
         <div class='col-xs-12'>
@@ -2023,8 +2150,9 @@ return Tether;
       });
     </script>
 
-    <script src="./script.js"></script>
+    <script src="./script.js?v=2027-01-01e"></script>
     <script src="./c2-bg.js?v=2027-01-01"></script>
+    <script src="./ny2027.js?v=2027-01-01e"></script>
     <script>
     // Keep cm-logo pixel-perfect: each art pixel is a whole number of device
     // pixels (largest that keeps it within the 26px line), and its top-left

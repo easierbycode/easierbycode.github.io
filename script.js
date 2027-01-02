@@ -233,7 +233,8 @@ makeLongPress('https://easierbycode.com/pacman-halloween-2025', 'pacman');
 makeLongPress('evil-invaders', 'evil-invaders-phaser4/?scene=PackerScene');
 makeLongPress('games/evil-invaders/index.html?turbo=1&audio=1', '2019-es7/phaser-game.html');
 
-// --- Secret touch: top-right + bottom-left corners simultaneously → random gamelab scene ---
+// --- Secret touch: top-left + bottom-right corners simultaneously → random gamelab scene ---
+// The reverse pair, bottom-left + top-right, is the Raging Demon on the homepage.
 (function () {
   var GAMELAB_SCENES = [
     'Boing',    // bouncing logo (300×250)
@@ -248,6 +249,11 @@ makeLongPress('games/evil-invaders/index.html?turbo=1&audio=1', '2019-es7/phaser
 
   var CORNER_SIZE = 0.25; // 25% of each screen dimension
 
+  function inTopLeft(touch) {
+    return touch.clientX < window.innerWidth * CORNER_SIZE &&
+           touch.clientY < window.innerHeight * CORNER_SIZE;
+  }
+
   function inTopRight(touch) {
     return touch.clientX > window.innerWidth * (1 - CORNER_SIZE) &&
            touch.clientY < window.innerHeight * CORNER_SIZE;
@@ -258,20 +264,32 @@ makeLongPress('games/evil-invaders/index.html?turbo=1&audio=1', '2019-es7/phaser
            touch.clientY > window.innerHeight * (1 - CORNER_SIZE);
   }
 
+  function inBottomRight(touch) {
+    return touch.clientX > window.innerWidth * (1 - CORNER_SIZE) &&
+           touch.clientY > window.innerHeight * (1 - CORNER_SIZE);
+  }
+
   document.addEventListener('touchstart', function (e) {
     if (e.touches.length < 2) return;
     if ($('iframe').length) return; // game already open
 
     var touches = e.touches;
+    var hasTopLeft = false;
     var hasTopRight = false;
     var hasBottomLeft = false;
+    var hasBottomRight = false;
 
     for (var i = 0; i < touches.length; i++) {
+      if (inTopLeft(touches[i])) hasTopLeft = true;
       if (inTopRight(touches[i])) hasTopRight = true;
       if (inBottomLeft(touches[i])) hasBottomLeft = true;
+      if (inBottomRight(touches[i])) hasBottomRight = true;
     }
 
-    if (!hasTopRight || !hasBottomLeft) return;
+    var gameLab = hasTopLeft && hasBottomRight;
+    var ragingDemon = hasBottomLeft && hasTopRight;
+    // Both pairs at once would match both secrets. Fire neither.
+    if (!gameLab || ragingDemon) return;
 
     e.preventDefault();
     if (navigator.vibrate) navigator.vibrate([80, 40, 80, 40, 150]);
