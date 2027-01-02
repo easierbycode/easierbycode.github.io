@@ -113,6 +113,31 @@ body {
 .text-center {
     text-align: center;
 }
+.name-banner {
+    text-align: center;
+    padding: 0.85rem 1rem 0;
+}
+.name-banner__text {
+    display: inline-block;
+    max-width: 100%;
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0.4rem 1.15rem;
+    border-radius: 0.75rem;
+    background-color: #0d1117;
+    color: #ffffff;
+    font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    font-size: clamp(0.72rem, 3.8vw, 1.125rem);
+    font-weight: 400;
+    letter-spacing: 0.01em;
+    line-height: 1.45;
+    white-space: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+.name-banner__text strong {
+    font-weight: 700;
+}
     </style>
 
     <link rel="stylesheet" href="style.css">
@@ -150,6 +175,10 @@ body {
           <a class="nav-link gamepad-launcher" href="/genius/" id="geniusBtn" title="Genius Avenue">🧠</a>
         </nav>
       </div>
+    </div>
+
+    <div class="name-banner" aria-label="Daniel">
+      <p class="name-banner__text">█▓▒░ ♛ <strong>Daniel</strong> ♛ ░▒▓█</p>
     </div>
     
     <div class="blog-header text-center">
